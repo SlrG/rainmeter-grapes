@@ -1,0 +1,35 @@
+# Plan
+
+Goal: the design of conky-grapes (state of December 2026) as a Rainmeter skin.
+It is a new implementation: `grapes.lua` draws with cairo and reads `/proc` and
+`/sys`, neither exists in Rainmeter. The points below are assumptions until
+they have been tried on Windows.
+
+## Can be carried over
+
+- Look: rings, segments, symbols, colours and the four themes (Shape meters),
+  the fonts Play and Michroma
+- Logic, as Lua script measures: units with two decimals, breaking long WiFi
+  names, peak values, scaling of the rings
+- Values: load per CPU thread, RAM and swap, drives, network rates and totals,
+  WiFi name, IP addresses, battery, uptime, top processes
+
+## Different on Windows
+
+- CPU temperature: usually needs a helper such as HWiNFO in the background
+- Load average: does not exist; processor queue length instead, or no ring
+- P and E cores, NAT levels, DS-Lite / CGNAT, pending updates: own scripts
+- Peak values along the ring: every character placed and rotated on its own
+
+## Steps
+
+1. Skeleton: canvas of 512 x 598 with a scale factor, fonts, one theme
+2. All rings and titles with fixed test values, compared with the screenshots
+   of conky-grapes
+3. Real values: CPU, memory, drives, network, battery, clock, uptime
+4. Top processes and disk IO
+5. Special cases: P/E cores, NAT, temperature, updates, long WiFi names
+6. Themes, settings, package (.rmskin)
+
+Test values as in conky-grapes (`test` in `settings.lua`) from the start, so
+that hardware the test machine lacks can be shown too.
