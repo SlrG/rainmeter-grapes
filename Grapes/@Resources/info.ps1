@@ -6,6 +6,7 @@
 #                   the widget, and its brightness. Place and size as parts of
 #                   the screen (0 to 1), ratio = width / height of the screen
 #   volumes         used and total bytes of the EFI and the recovery partition
+#   network         used and total bytes and name of the network drives
 #   updates         number of pending Windows updates (takes a while)
 param([string]$what, [string]$adapter, [string]$public = '1')
 $ErrorActionPreference = 'SilentlyContinue'
@@ -89,5 +90,14 @@ elseif ($what -eq 'volumes') {
     foreach ($p in Get-Partition | Where-Object { $_.Type -in 'System', 'Recovery' }) {
         $v = $volumes | Where-Object { $_.DeviceID -in $p.AccessPaths } | Select-Object -First 1
         if ($v.Capacity) { "$($p.Type.ToString().ToLower())=$($v.Capacity - $v.FreeSpace),$($v.Capacity)" }
+    }
+}
+elseif ($what -eq 'network') {
+    foreach ($d in Get-CimInstance Win32_LogicalDisk -Filter 'DriveType = 4') {
+        $name = ($d.ProviderName -split '[\\/]' | Where-Object { $_ })[-1]
+        # Windows gives the size of C: for WebDAV, better none than a wrong one
+        $dav = $d.ProviderName -match 'DavWWWRoot|@SSL|^https?:|^\\\\[^\\]+@\d+'
+        $size = if ($d.Size -and -not $dav) { "$($d.Size - $d.FreeSpace),$($d.Size)" } else { '?,?' }
+        "$($d.DeviceID[0])=$size,$name"
     }
 }

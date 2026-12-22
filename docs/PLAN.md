@@ -71,6 +71,11 @@ Found out with Rainmeter 5.0.1 on Windows 11:
   shows and hides it is a skin of its own, `Bar/Bar.ini`, started by the main one
 - Start: hidden until the values are valid (at most 8 updates), then `!ShowFade` within a second. The
   last colour of the picture is kept, or it would change just after that
+- Drives: the kind of a drive (`Type=1`) can be asked for without touching it.
+  Sizes of network drives are asked in the background only, as an unreachable
+  server would stop the whole skin. Not yet tried: USB sticks, WebDAV (Windows
+  gives the size of C: for it, so none is shown)
+- UsageMonitor names only processes that are active in that second
 - EFI and recovery partition can be read without administrator rights
 - Window positions are multiplied by the display scaling too
 

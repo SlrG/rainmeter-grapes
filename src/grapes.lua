@@ -252,9 +252,14 @@ local function amounts(x2, y, list, digits)
     local reserve, x = width(string.rep('0', digits or 3)), x2
     for i = #list, 1, -1 do
         local n, u = list[i]:match('^([%d.]+) (%a+)$')
-        text(x - uw, y, u)
-        text_dot(x - uw - gap - fw, y, n)
-        x = x - uw - gap - fw - math.max(reserve, width(n:match('^%d*')))
+        if n then
+            text(x - uw, y, u)
+            text_dot(x - uw - gap - fw, y, n)
+            x = x - uw - gap - fw - math.max(reserve, width(n:match('^%d*')))
+        else
+            text(x, y, list[i], 10, S.text, 'r')
+            x = x - width(list[i])
+        end
         if i > 1 then
             text(x - gap, y, '/', 10, S.text, 'r')
             x = x - width(' / ')
@@ -263,7 +268,11 @@ local function amounts(x2, y, list, digits)
     return x
 end
 
-local function pair(v) return { human_bytes(v[1]), human_bytes(v[2]) } end
+-- used and total; without a total it is unknown
+local function pair(v)
+    if not v[2] then return { '–' } end
+    return { human_bytes(v[1]), human_bytes(v[2]) }
+end
 
 local function int_digits(rows)
     local d = 1
@@ -420,7 +429,7 @@ local function draw_filesystems()
     for k, fs in ipairs(V.fs) do values[k] = pair({ fs[2], fs[3] }) end
     local xl, digits = x2, int_digits(values)
     for k, fs in ipairs(V.fs) do
-        local r, used = 64.5 - (k - 0.5) * 12.5, fs[3] > 0 and fs[2] / fs[3] * 100 or 0
+        local r, used = 64.5 - (k - 0.5) * 12.5, (fs[3] or 0) > 0 and fs[2] / fs[3] * 100 or 0
         ring(cx, cy, r, 11, 0, 240, used / 100, fs.calm and S.rings or level_colour(used, 93, 98),
             0.8 - (k - 1) * 0.15)
         xl = math.min(xl, amounts(x2, mid(cy - r), values[k], digits))

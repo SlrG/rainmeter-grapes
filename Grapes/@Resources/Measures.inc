@@ -758,414 +758,789 @@ Total=1
 Measure=SwapMemory
 Total=1
 
-; Fixed drives; the size of a letter that is not there is 0
+; Drives: the kind is asked for every letter, which does not touch the drive.
+; values.lua switches the others on for local drives only, as the question for
+; the size of a network drive can hang
+
+[TypeA]
+Measure=FreeDiskSpace
+Drive=A:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
+
+[FreeA]
+Measure=FreeDiskSpace
+Drive=A:
+IgnoreRemovable=0
+UpdateDivider=10
+Disabled=1
+
+[SizeA]
+Measure=FreeDiskSpace
+Drive=A:
+IgnoreRemovable=0
+Total=1
+UpdateDivider=10
+Disabled=1
+
+[LabelA]
+Measure=FreeDiskSpace
+Drive=A:
+IgnoreRemovable=0
+Label=1
+UpdateDivider=10
+Disabled=1
+
+[TypeB]
+Measure=FreeDiskSpace
+Drive=B:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
+
+[FreeB]
+Measure=FreeDiskSpace
+Drive=B:
+IgnoreRemovable=0
+UpdateDivider=10
+Disabled=1
+
+[SizeB]
+Measure=FreeDiskSpace
+Drive=B:
+IgnoreRemovable=0
+Total=1
+UpdateDivider=10
+Disabled=1
+
+[LabelB]
+Measure=FreeDiskSpace
+Drive=B:
+IgnoreRemovable=0
+Label=1
+UpdateDivider=10
+Disabled=1
+
+[TypeC]
+Measure=FreeDiskSpace
+Drive=C:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
+
 [FreeC]
 Measure=FreeDiskSpace
 Drive=C:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeC]
 Measure=FreeDiskSpace
 Drive=C:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelC]
 Measure=FreeDiskSpace
 Drive=C:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeD]
+Measure=FreeDiskSpace
+Drive=D:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeD]
 Measure=FreeDiskSpace
 Drive=D:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeD]
 Measure=FreeDiskSpace
 Drive=D:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelD]
 Measure=FreeDiskSpace
 Drive=D:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeE]
+Measure=FreeDiskSpace
+Drive=E:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeE]
 Measure=FreeDiskSpace
 Drive=E:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeE]
 Measure=FreeDiskSpace
 Drive=E:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelE]
 Measure=FreeDiskSpace
 Drive=E:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeF]
+Measure=FreeDiskSpace
+Drive=F:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeF]
 Measure=FreeDiskSpace
 Drive=F:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeF]
 Measure=FreeDiskSpace
 Drive=F:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelF]
 Measure=FreeDiskSpace
 Drive=F:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeG]
+Measure=FreeDiskSpace
+Drive=G:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeG]
 Measure=FreeDiskSpace
 Drive=G:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeG]
 Measure=FreeDiskSpace
 Drive=G:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelG]
 Measure=FreeDiskSpace
 Drive=G:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeH]
+Measure=FreeDiskSpace
+Drive=H:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeH]
 Measure=FreeDiskSpace
 Drive=H:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeH]
 Measure=FreeDiskSpace
 Drive=H:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelH]
 Measure=FreeDiskSpace
 Drive=H:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeI]
+Measure=FreeDiskSpace
+Drive=I:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeI]
 Measure=FreeDiskSpace
 Drive=I:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeI]
 Measure=FreeDiskSpace
 Drive=I:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelI]
 Measure=FreeDiskSpace
 Drive=I:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeJ]
+Measure=FreeDiskSpace
+Drive=J:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeJ]
 Measure=FreeDiskSpace
 Drive=J:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeJ]
 Measure=FreeDiskSpace
 Drive=J:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelJ]
 Measure=FreeDiskSpace
 Drive=J:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeK]
+Measure=FreeDiskSpace
+Drive=K:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeK]
 Measure=FreeDiskSpace
 Drive=K:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeK]
 Measure=FreeDiskSpace
 Drive=K:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelK]
 Measure=FreeDiskSpace
 Drive=K:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeL]
+Measure=FreeDiskSpace
+Drive=L:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeL]
 Measure=FreeDiskSpace
 Drive=L:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeL]
 Measure=FreeDiskSpace
 Drive=L:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelL]
 Measure=FreeDiskSpace
 Drive=L:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeM]
+Measure=FreeDiskSpace
+Drive=M:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeM]
 Measure=FreeDiskSpace
 Drive=M:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeM]
 Measure=FreeDiskSpace
 Drive=M:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelM]
 Measure=FreeDiskSpace
 Drive=M:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeN]
+Measure=FreeDiskSpace
+Drive=N:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeN]
 Measure=FreeDiskSpace
 Drive=N:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeN]
 Measure=FreeDiskSpace
 Drive=N:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelN]
 Measure=FreeDiskSpace
 Drive=N:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeO]
+Measure=FreeDiskSpace
+Drive=O:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeO]
 Measure=FreeDiskSpace
 Drive=O:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeO]
 Measure=FreeDiskSpace
 Drive=O:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelO]
 Measure=FreeDiskSpace
 Drive=O:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeP]
+Measure=FreeDiskSpace
+Drive=P:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeP]
 Measure=FreeDiskSpace
 Drive=P:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeP]
 Measure=FreeDiskSpace
 Drive=P:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelP]
 Measure=FreeDiskSpace
 Drive=P:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeQ]
+Measure=FreeDiskSpace
+Drive=Q:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeQ]
 Measure=FreeDiskSpace
 Drive=Q:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeQ]
 Measure=FreeDiskSpace
 Drive=Q:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelQ]
 Measure=FreeDiskSpace
 Drive=Q:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeR]
+Measure=FreeDiskSpace
+Drive=R:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeR]
 Measure=FreeDiskSpace
 Drive=R:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeR]
 Measure=FreeDiskSpace
 Drive=R:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelR]
 Measure=FreeDiskSpace
 Drive=R:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeS]
+Measure=FreeDiskSpace
+Drive=S:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeS]
 Measure=FreeDiskSpace
 Drive=S:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeS]
 Measure=FreeDiskSpace
 Drive=S:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelS]
 Measure=FreeDiskSpace
 Drive=S:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeT]
+Measure=FreeDiskSpace
+Drive=T:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeT]
 Measure=FreeDiskSpace
 Drive=T:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeT]
 Measure=FreeDiskSpace
 Drive=T:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelT]
 Measure=FreeDiskSpace
 Drive=T:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeU]
+Measure=FreeDiskSpace
+Drive=U:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeU]
 Measure=FreeDiskSpace
 Drive=U:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeU]
 Measure=FreeDiskSpace
 Drive=U:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelU]
 Measure=FreeDiskSpace
 Drive=U:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeV]
+Measure=FreeDiskSpace
+Drive=V:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeV]
 Measure=FreeDiskSpace
 Drive=V:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeV]
 Measure=FreeDiskSpace
 Drive=V:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelV]
 Measure=FreeDiskSpace
 Drive=V:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeW]
+Measure=FreeDiskSpace
+Drive=W:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeW]
 Measure=FreeDiskSpace
 Drive=W:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeW]
 Measure=FreeDiskSpace
 Drive=W:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelW]
 Measure=FreeDiskSpace
 Drive=W:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeX]
+Measure=FreeDiskSpace
+Drive=X:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeX]
 Measure=FreeDiskSpace
 Drive=X:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeX]
 Measure=FreeDiskSpace
 Drive=X:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelX]
 Measure=FreeDiskSpace
 Drive=X:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeY]
+Measure=FreeDiskSpace
+Drive=Y:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeY]
 Measure=FreeDiskSpace
 Drive=Y:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeY]
 Measure=FreeDiskSpace
 Drive=Y:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelY]
 Measure=FreeDiskSpace
 Drive=Y:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
+
+[TypeZ]
+Measure=FreeDiskSpace
+Drive=Z:
+IgnoreRemovable=0
+Type=1
+UpdateDivider=5
 
 [FreeZ]
 Measure=FreeDiskSpace
 Drive=Z:
+IgnoreRemovable=0
 UpdateDivider=10
+Disabled=1
 
 [SizeZ]
 Measure=FreeDiskSpace
 Drive=Z:
+IgnoreRemovable=0
 Total=1
 UpdateDivider=10
+Disabled=1
 
 [LabelZ]
 Measure=FreeDiskSpace
 Drive=Z:
+IgnoreRemovable=0
 Label=1
 UpdateDivider=10
+Disabled=1
 
 [NetDown]
 Measure=NetIn
@@ -1290,3 +1665,12 @@ Parameter=-NoProfile -ExecutionPolicy Bypass -File "#@#info.ps1" volumes
 State=Hide
 OutputType=UTF8
 Timeout=60000
+
+[InfoNetwork]
+Measure=Plugin
+Plugin=RunCommand
+Program=powershell.exe
+Parameter=-NoProfile -ExecutionPolicy Bypass -File "#@#info.ps1" network
+State=Hide
+OutputType=UTF8
+Timeout=30000

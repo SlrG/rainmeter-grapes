@@ -24,12 +24,22 @@ return function(SKIN)
         return math.max(kept[key], least or 0)
     end
 
+    -- Windows names only processes that do something at the moment. With less
+    -- than three, those shown last stay with 0, or the lines would come and go
+    local last = { CPU = {}, RAM = {}, IO = {} }
     local function top(kind, value)
-        local list = {}
+        local list, seen = {}, {}
         for i = 1, 3 do
             local name = str('Top' .. kind .. i)
-            if name ~= '' then list[#list + 1] = { name, value(num('Top' .. kind .. i)) } end
+            if name ~= '' then
+                list[#list + 1] = { name, value(num('Top' .. kind .. i)) }
+                seen[name] = true
+            end
         end
+        for _, name in ipairs(last[kind]) do
+            if #list < 3 and not seen[name] then list[#list + 1] = { name, 0 } end
+        end
+        for i, p in ipairs(list) do last[kind][i] = p[1] end
         return list
     end
 
@@ -79,17 +89,63 @@ return function(SKIN)
         }
     end
 
-    -- Fixed drives first; the EFI and the recovery partition fill the places
-    -- that are left
+    -- Four places: the system drive, other fixed drives, USB sticks and cards,
+    -- network drives if wanted; the EFI and the recovery partition fill the
+    -- places that are left
+    local LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    local system_drive = (os.getenv('SystemDrive') or 'C:'):sub(1, 1):upper()
+    local want_network = SKIN:GetVariable('NetworkDrives') == '1'
+    local asked, network_letters, network_next = {}, '', 0
     local volumes_next = 0
+
+    -- Size and name of a drive are only asked for while it is there
+    local function ask(d, on)
+        if (asked[d] or false) == on then return end
+        asked[d] = on
+        for _, m in ipairs({ 'Free', 'Size', 'Label' }) do
+            SKIN:Bang(on and '!EnableMeasure' or '!DisableMeasure', m .. d)
+            if on then SKIN:Bang('!UpdateMeasure', m .. d) end
+        end
+    end
+
+    local function network_drives(letters, now)
+        if letters == '' then return {} end
+        if letters ~= network_letters or now >= network_next then
+            network_letters, network_next = letters, now + 300
+            SKIN:Bang('!CommandMeasure', 'InfoNetwork', 'Run')
+        end
+        local list, info = {}, lines('InfoNetwork')
+        for d in letters:gmatch('.') do
+            -- no size: not reachable, or not known
+            local used, size, name = (info[d] or ''):match('^([%d?]+),([%d?]+),(.*)$')
+            if used then
+                list[#list + 1] = { d .. ':' .. (name ~= '' and ' ' .. name or ''), tonumber(used), tonumber(size) }
+            end
+        end
+        return list
+    end
+
     local function drives(now)
+        local fixed, removable, letters = {}, {}, ''
+        for d in LETTERS:gmatch('.') do
+            local kind = num('Type' .. d)   -- 3 removable, 4 fixed, 5 network
+            -- removable at A: and B: is a floppy, which would rattle
+            local here = kind == 4 or kind == 3 and d > 'B'
+            ask(d, here)
+            if kind == 5 then letters = letters .. d end
+            local size = here and num('Size' .. d) or 0
+            if size > 0 then
+                local label = d ~= system_drive and str('Label' .. d) or ''
+                local fs = { d .. ':' .. (label ~= '' and ' ' .. label or ''), size - num('Free' .. d), size }
+                if d == system_drive then table.insert(fixed, 1, fs)
+                elseif kind == 4 then fixed[#fixed + 1] = fs
+                else removable[#removable + 1] = fs end
+            end
+        end
         local list = {}
-        for d in ('CDEFGHIJKLMNOPQRSTUVWXYZ'):gmatch('.') do
-            local size = num('Size' .. d)
-            if size > 0 and #list < 4 then
-                local label = d ~= 'C' and str('Label' .. d) or ''
-                list[#list + 1] = { d .. ':' .. (label ~= '' and ' ' .. label or ''),
-                    size - num('Free' .. d), size }
+        for _, group in ipairs({ fixed, removable, want_network and network_drives(letters, now) or {} }) do
+            for _, fs in ipairs(group) do
+                if #list < 4 then list[#list + 1] = fs end
             end
         end
         if #list < 4 then
