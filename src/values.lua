@@ -50,9 +50,32 @@ return function(SKIN)
         return t
     end
 
+    -- Fast cores first, then the efficient ones: the threads in that order and
+    -- how many there are of each kind. The numbers of Windows may alternate
+    local order, groups = nil, { threads }
+    local function find_cores()
+        local classes, by_class, found = {}, {}, {}
+        for c in (lines('InfoCores').classes or ''):gmatch('%d+') do classes[#classes + 1] = tonumber(c) end
+        if #classes ~= threads then return end
+        for k, c in ipairs(classes) do
+            if not by_class[c] then
+                by_class[c] = {}
+                found[#found + 1] = c
+            end
+            table.insert(by_class[c], k)
+        end
+        table.sort(found, function(a, b) return a > b end)
+        order, groups = {}, {}
+        for _, c in ipairs(found) do
+            groups[#groups + 1] = #by_class[c]
+            for _, k in ipairs(by_class[c]) do order[#order + 1] = k end
+        end
+    end
+
     local function cpu()
-        local c = { total = num('Cpu'), threads = {}, groups = { threads } }
-        for k = 1, threads do c.threads[k] = num('Cpu' .. k) end
+        if not order and threads > 6 then find_cores() end
+        local c = { total = num('Cpu'), threads = {}, groups = groups }
+        for k = 1, threads do c.threads[k] = num('Cpu' .. (order and order[k] or k)) end
         -- Linux counts running and waiting threads, averaged over a minute
         local now = c.total / 100 * threads + num('Queue')
         load = load and load + (now - load) * (1 - math.exp(-1 / 60)) or now
@@ -198,6 +221,7 @@ return function(SKIN)
         local info = net_next - now < 3598 and lines('InfoNet') or {}
         if info.adapter == iface then
             n.ip6, n.public = info.ip6, ip and info.public
+            n.nat, n.levels = ip and info.nat, tonumber(info.levels)
             if not totals and info.total_down then
                 totals = { tonumber(info.total_down) or 0, tonumber(info.total_up) or 0 }
             elseif totals then
@@ -233,6 +257,7 @@ return function(SKIN)
         local now = os.time()
         -- rates and loads are differences, the first ones are not valid; the
         -- answers of info.ps1 are waited for, but not for long
+        if count == 1 and threads > 6 then SKIN:Bang('!CommandMeasure', 'InfoCores', 'Run') end
         if count < 8 then
             local fs, net = drives(now), network(now)
             if count < 3 or volumes_next > 0 and str('InfoVolumes') == ''

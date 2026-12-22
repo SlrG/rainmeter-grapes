@@ -76,6 +76,9 @@ Found out with Rainmeter 5.0.1 on Windows 11:
   server would stop the whole skin. Not yet tried: USB sticks, WebDAV (Windows
   gives the size of C: for it, so none is shown)
 - UsageMonitor names only processes that are active in that second
+- NAT levels, DS-Lite and CGNAT: six pings with a time to live of 1 to 6
+- Core kinds: `GetSystemCpuSetInformation`. Windows may number P and E cores
+  alternately, so the threads are sorted by kind. Tried with made-up kinds only
 - EFI and recovery partition can be read without administrator rights
 - Window positions are multiplied by the display scaling too
 

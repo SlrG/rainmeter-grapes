@@ -1674,3 +1674,12 @@ Parameter=-NoProfile -ExecutionPolicy Bypass -File "#@#info.ps1" network
 State=Hide
 OutputType=UTF8
 Timeout=30000
+
+[InfoCores]
+Measure=Plugin
+Plugin=RunCommand
+Program=powershell.exe
+Parameter=-NoProfile -ExecutionPolicy Bypass -File "#@#info.ps1" cores
+State=Hide
+OutputType=UTF8
+Timeout=30000

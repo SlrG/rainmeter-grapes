@@ -59,9 +59,32 @@ return function(SKIN)
         return t
     end
 
+    -- Fast cores first, then the efficient ones: the threads in that order and
+    -- how many there are of each kind. The numbers of Windows may alternate
+    local order, groups = nil, { threads }
+    local function find_cores()
+        local classes, by_class, found = {}, {}, {}
+        for c in (lines('InfoCores').classes or ''):gmatch('%d+') do classes[#classes + 1] = tonumber(c) end
+        if #classes ~= threads then return end
+        for k, c in ipairs(classes) do
+            if not by_class[c] then
+                by_class[c] = {}
+                found[#found + 1] = c
+            end
+            table.insert(by_class[c], k)
+        end
+        table.sort(found, function(a, b) return a > b end)
+        order, groups = {}, {}
+        for _, c in ipairs(found) do
+            groups[#groups + 1] = #by_class[c]
+            for _, k in ipairs(by_class[c]) do order[#order + 1] = k end
+        end
+    end
+
     local function cpu()
-        local c = { total = num('Cpu'), threads = {}, groups = { threads } }
-        for k = 1, threads do c.threads[k] = num('Cpu' .. k) end
+        if not order and threads > 6 then find_cores() end
+        local c = { total = num('Cpu'), threads = {}, groups = groups }
+        for k = 1, threads do c.threads[k] = num('Cpu' .. (order and order[k] or k)) end
         -- Linux counts running and waiting threads, averaged over a minute
         local now = c.total / 100 * threads + num('Queue')
         load = load and load + (now - load) * (1 - math.exp(-1 / 60)) or now
@@ -207,6 +230,7 @@ return function(SKIN)
         local info = net_next - now < 3598 and lines('InfoNet') or {}
         if info.adapter == iface then
             n.ip6, n.public = info.ip6, ip and info.public
+            n.nat, n.levels = ip and info.nat, tonumber(info.levels)
             if not totals and info.total_down then
                 totals = { tonumber(info.total_down) or 0, tonumber(info.total_up) or 0 }
             elseif totals then
@@ -242,6 +266,7 @@ return function(SKIN)
         local now = os.time()
         -- rates and loads are differences, the first ones are not valid; the
         -- answers of info.ps1 are waited for, but not for long
+        if count == 1 and threads > 6 then SKIN:Bang('!CommandMeasure', 'InfoCores', 'Run') end
         if count < 8 then
             local fs, net = drives(now), network(now)
             if count < 3 or volumes_next > 0 and str('InfoVolumes') == ''
@@ -671,8 +696,14 @@ local function draw_cpu()
         cpu_segments(cx, cy, c.threads, c.groups)
         ring(cx, cy, 60, 13, 0, 240, c.total / 100, S.rings, 0.8)
         ring(cx, cy, 48, 8, 0, 240, c.load / n, S.rings, 0.6)
-        text(x2, mid(cy - 80), #c.groups == 2 and string.format('%d threads  %dP+%dE', n, c.groups[1], c.groups[2])
-            or n .. ' threads', 10, S.text, 'r')
+        -- performance, efficient and, on some, low power cores
+        local kinds = n .. ' threads'
+        if #c.groups > 1 then
+            local g = {}
+            for i, count in ipairs(c.groups) do g[i] = count .. (({ 'P', 'E', 'L' })[i] or '') end
+            kinds = kinds .. '  ' .. table.concat(g, '+')
+        end
+        text(x2, mid(cy - 80), kinds, 10, S.text, 'r')
         local xl = xdot - width('000  ')
         text(xl, mid(cy - 60), 'CPU', 10, S.text, 'r')
         text_dot(xdot, mid(cy - 60), string.format('%.2f %%', c.total))

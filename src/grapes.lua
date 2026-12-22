@@ -368,8 +368,14 @@ local function draw_cpu()
         cpu_segments(cx, cy, c.threads, c.groups)
         ring(cx, cy, 60, 13, 0, 240, c.total / 100, S.rings, 0.8)
         ring(cx, cy, 48, 8, 0, 240, c.load / n, S.rings, 0.6)
-        text(x2, mid(cy - 80), #c.groups == 2 and string.format('%d threads  %dP+%dE', n, c.groups[1], c.groups[2])
-            or n .. ' threads', 10, S.text, 'r')
+        -- performance, efficient and, on some, low power cores
+        local kinds = n .. ' threads'
+        if #c.groups > 1 then
+            local g = {}
+            for i, count in ipairs(c.groups) do g[i] = count .. (({ 'P', 'E', 'L' })[i] or '') end
+            kinds = kinds .. '  ' .. table.concat(g, '+')
+        end
+        text(x2, mid(cy - 80), kinds, 10, S.text, 'r')
         local xl = xdot - width('000  ')
         text(xl, mid(cy - 60), 'CPU', 10, S.text, 'r')
         text_dot(xdot, mid(cy - 60), string.format('%.2f %%', c.total))
