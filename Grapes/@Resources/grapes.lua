@@ -1,3 +1,250 @@
+-- Made by tools/build.py from src/, change it there
+local modules = {}
+modules.metrics = {
+Play = { em = 1000, ascent = 937, digit = 660,
+widths = {[32]=230,[33]=280,[34]=443,[35]=580,[36]=580,[37]=855,[38]=636,[39]=256,[40]=331,[41]=331,[42]=398,[43]=500,[44]=256,[45]=358,[46]=256,[47]=421,[48]=580,[49]=580,[50]=580,[51]=580,[52]=580,[53]=580,[54]=580,[55]=580,[56]=580,[57]=580,[58]=256,[59]=256,[60]=500,[61]=500,[62]=500,[63]=533,[64]=737,[65]=652,[66]=613,[67]=564,[68]=679,[69]=580,[70]=560,[71]=666,[72]=707,[73]=265,[74]=403,[75]=609,[76]=520,[77]=861,[78]=723,[79]=679,[80]=570,[81]=676,[82]=612,[83]=569,[84]=585,[85]=676,[86]=652,[87]=968,[88]=604,[89]=584,[90]=580,[91]=330,[92]=421,[93]=330,[94]=321,[95]=580,[96]=239,[97]=538,[98]=579,[99]=464,[100]=571,[101]=535,[102]=380,[103]=569,[104]=573,[105]=246,[106]=247,[107]=514,[108]=246,[109]=890,[110]=573,[111]=568,[112]=579,[113]=579,[114]=351,[115]=483,[116]=402,[117]=573,[118]=463,[119]=792,[120]=479,[121]=460,[122]=454,[123]=330,[124]=335,[125]=330,[126]=580,[161]=280,[162]=580,[163]=580,[164]=580,[165]=580,[166]=265,[167]=580,[168]=320,[169]=717,[170]=318,[171]=426,[172]=500,[173]=240,[174]=717,[175]=298,[176]=407,[177]=500,[178]=378,[179]=378,[180]=239,[181]=573,[182]=573,[183]=256,[184]=237,[185]=378,[186]=336,[187]=426,[188]=956,[189]=956,[190]=956,[191]=533,[192]=652,[193]=652,[194]=652,[195]=652,[196]=652,[197]=652,[198]=923,[199]=564,[200]=580,[201]=580,[202]=580,[203]=580,[204]=265,[205]=265,[206]=265,[207]=265,[208]=679,[209]=723,[210]=679,[211]=679,[212]=679,[213]=679,[214]=679,[215]=500,[216]=679,[217]=676,[218]=676,[219]=676,[220]=676,[221]=584,[222]=570,[223]=602,[224]=538,[225]=538,[226]=538,[227]=538,[228]=538,[229]=538,[230]=840,[231]=464,[232]=535,[233]=535,[234]=535,[235]=535,[236]=246,[237]=246,[238]=246,[239]=246,[240]=568,[241]=573,[242]=568,[243]=568,[244]=568,[245]=568,[246]=568,[247]=500,[248]=568,[249]=573,[250]=573,[251]=573,[252]=573,[253]=460,[254]=579,[255]=460,[256]=652,[257]=538,[258]=652,[259]=538,[260]=652,[261]=538,[262]=564,[263]=464,[264]=564,[265]=464,[266]=564,[267]=464,[268]=564,[269]=464,[270]=679,[271]=605,[272]=679,[273]=571,[274]=580,[275]=535,[276]=580,[277]=535,[278]=580,[279]=535,[280]=580,[281]=535,[282]=580,[283]=535,[284]=666,[285]=569,[286]=666,[287]=569,[288]=666,[289]=569,[290]=666,[291]=569,[292]=707,[293]=573,[294]=707,[295]=573,[296]=265,[297]=246,[298]=265,[299]=246,[300]=265,[301]=246,[302]=265,[303]=246,[304]=265,[305]=246,[306]=601,[307]=477,[308]=403,[309]=247,[310]=609,[311]=514,[312]=580,[313]=520,[314]=246,[315]=520,[316]=246,[317]=520,[318]=292,[319]=520,[320]=300,[321]=540,[322]=246,[323]=723,[324]=573,[325]=723,[326]=573,[327]=723,[328]=573,[329]=573,[330]=723,[331]=573,[332]=679,[333]=568,[334]=679,[335]=568,[336]=679,[337]=568,[338]=984,[339]=890,[340]=612,[341]=351,[342]=612,[343]=351,[344]=612,[345]=351,[346]=569,[347]=483,[348]=569,[349]=483,[350]=569,[351]=483,[352]=569,[353]=483,[354]=585,[355]=402,[356]=585,[357]=402,[358]=585,[359]=402,[360]=676,[361]=573,[362]=676,[363]=573,[364]=676,[365]=573,[366]=717,[367]=573,[368]=676,[369]=573,[370]=676,[371]=573,[372]=968,[373]=792,[374]=584,[375]=460,[376]=584,[377]=580,[378]=454,[379]=580,[380]=454,[381]=580,[382]=454,[383]=298,[402]=580,[536]=569,[537]=483,[538]=585,[539]=402,[567]=247,[700]=222,[710]=321,[711]=321,[713]=297,[728]=276,[729]=246,[730]=538,[731]=203,[732]=315,[733]=313,[900]=301,[901]=440,[902]=652,[904]=718,[905]=860,[906]=398,[908]=790,[910]=785,[911]=797,[912]=246,[913]=652,[914]=613,[915]=530,[916]=652,[917]=580,[918]=580,[919]=707,[920]=679,[921]=265,[922]=609,[923]=652,[924]=861,[925]=723,[926]=630,[927]=679,[928]=687,[929]=570,[931]=580,[932]=585,[933]=584,[934]=719,[935]=604,[936]=695,[937]=702,[938]=265,[939]=584,[940]=571,[941]=497,[942]=573,[943]=258,[944]=583,[945]=571,[946]=602,[947]=470,[948]=566,[949]=497,[950]=419,[951]=573,[952]=580,[953]=258,[954]=526,[955]=483,[956]=573,[957]=463,[958]=527,[959]=568,[960]=588,[961]=579,[962]=0,[963]=580,[964]=412,[965]=578,[966]=650,[967]=479,[968]=749,[969]=816,[970]=258,[971]=583,[972]=568,[973]=583,[974]=816,[1024]=580,[1025]=580,[1026]=750,[1027]=490,[1028]=564,[1029]=569,[1030]=265,[1031]=265,[1032]=403,[1033]=1000,[1034]=1000,[1035]=750,[1036]=600,[1037]=723,[1038]=537,[1039]=707,[1040]=652,[1041]=570,[1042]=613,[1043]=490,[1044]=667,[1045]=580,[1046]=954,[1047]=580,[1048]=723,[1049]=725,[1050]=600,[1051]=700,[1052]=861,[1053]=707,[1054]=679,[1055]=687,[1056]=570,[1057]=564,[1058]=585,[1059]=537,[1060]=719,[1061]=604,[1062]=707,[1063]=610,[1064]=929,[1065]=929,[1066]=680,[1067]=806,[1068]=570,[1069]=563,[1070]=934,[1071]=612,[1072]=538,[1073]=580,[1074]=573,[1075]=420,[1076]=533,[1077]=535,[1078]=728,[1079]=501,[1080]=598,[1081]=598,[1082]=502,[1083]=571,[1084]=741,[1085]=574,[1086]=568,[1087]=577,[1088]=579,[1089]=464,[1090]=517,[1091]=460,[1092]=909,[1093]=519,[1094]=587,[1095]=573,[1096]=817,[1097]=817,[1098]=643,[1099]=725,[1100]=533,[1101]=464,[1102]=808,[1103]=560,[1104]=535,[1105]=535,[1106]=573,[1107]=420,[1108]=464,[1109]=483,[1110]=248,[1111]=247,[1112]=245,[1113]=846,[1114]=836,[1115]=573,[1116]=502,[1117]=598,[1118]=460,[1119]=617,[1122]=680,[1123]=646,[1138]=679,[1139]=568,[1140]=720,[1141]=581,[1162]=723,[1163]=608,[1164]=570,[1165]=533,[1166]=570,[1167]=579,[1168]=560,[1169]=440,[1170]=560,[1171]=450,[1172]=670,[1173]=549,[1174]=954,[1175]=742,[1176]=580,[1177]=497,[1178]=611,[1179]=503,[1180]=611,[1181]=503,[1182]=611,[1183]=503,[1184]=771,[1185]=631,[1186]=707,[1187]=577,[1188]=791,[1189]=654,[1190]=1093,[1191]=885,[1192]=700,[1193]=521,[1194]=564,[1195]=464,[1196]=585,[1197]=517,[1198]=584,[1199]=463,[1200]=584,[1201]=463,[1202]=604,[1203]=479,[1204]=925,[1205]=691,[1206]=610,[1207]=573,[1208]=610,[1209]=573,[1210]=625,[1211]=573,[1212]=750,[1213]=604,[1214]=750,[1215]=604,[1216]=265,[1217]=954,[1218]=728,[1219]=667,[1220]=543,[1221]=656,[1222]=656,[1223]=707,[1224]=577,[1225]=707,[1226]=577,[1227]=610,[1228]=573,[1229]=861,[1230]=741,[1231]=265,[1232]=652,[1233]=538,[1234]=652,[1235]=538,[1236]=923,[1237]=840,[1238]=580,[1239]=535,[1240]=681,[1241]=535,[1242]=681,[1243]=535,[1244]=954,[1245]=756,[1246]=580,[1247]=497,[1248]=604,[1249]=545,[1250]=723,[1251]=598,[1252]=723,[1253]=598,[1254]=679,[1255]=568,[1256]=679,[1257]=568,[1258]=679,[1259]=568,[1260]=563,[1261]=464,[1262]=537,[1263]=460,[1264]=537,[1265]=460,[1266]=537,[1267]=460,[1268]=610,[1269]=573,[1270]=490,[1271]=430,[1272]=806,[1273]=725,[7808]=968,[7809]=792,[7810]=968,[7811]=792,[7812]=968,[7813]=792,[7922]=584,[7923]=460,[8211]=580,[8212]=818,[8216]=256,[8217]=256,[8218]=256,[8220]=443,[8221]=443,[8222]=443,[8224]=486,[8225]=486,[8226]=479,[8230]=708,[8240]=1225,[8249]=256,[8250]=256,[8260]=120,[8304]=378,[8308]=378,[8309]=378,[8310]=378,[8311]=378,[8312]=378,[8313]=378,[8320]=378,[8321]=378,[8322]=378,[8323]=378,[8324]=378,[8325]=378,[8326]=378,[8327]=378,[8328]=378,[8329]=378,[8364]=580,[8366]=585,[8372]=569,[8470]=1185,[8482]=627,[8486]=702,[8494]=828,[8531]=956,[8532]=956,[8539]=956,[8540]=956,[8541]=956,[8542]=956,[8706]=580,[8710]=652,[8719]=613,[8721]=580,[8722]=500,[8725]=421,[8729]=256,[8730]=603,[8734]=580,[8747]=580,[8776]=580,[8800]=500,[8804]=500,[8805]=500,[9674]=493,[64256]=729,[64257]=616,[64258]=616,[64259]=943,[64260]=943} },
+Michroma = { em = 2048, ascent = 2368, digit = 1568,
+widths = {[0]=0,[2]=0,[9]=0,[10]=0,[13]=0,[32]=448,[33]=448,[34]=768,[35]=1536,[36]=2018,[37]=1023,[38]=2432,[39]=448,[40]=768,[41]=768,[42]=1415,[43]=1344,[44]=448,[45]=1024,[46]=448,[47]=1023,[48]=2048,[49]=992,[50]=1984,[51]=1984,[52]=2048,[53]=1984,[54]=1984,[55]=1984,[56]=1984,[57]=1984,[58]=448,[59]=448,[60]=1152,[61]=1472,[62]=1152,[63]=1856,[64]=2240,[65]=2176,[66]=2112,[67]=2111,[68]=2176,[69]=1792,[70]=1728,[71]=2177,[72]=2176,[73]=576,[74]=1715,[75]=2016,[76]=1664,[77]=2800,[78]=2321,[79]=2240,[80]=1984,[81]=2352,[82]=2112,[83]=1984,[84]=1984,[85]=2113,[86]=2048,[87]=3328,[88]=2176,[89]=2200,[90]=2046,[91]=832,[92]=1023,[93]=832,[94]=1088,[95]=1088,[96]=960,[97]=1595,[98]=1632,[99]=1569,[100]=1632,[101]=1568,[102]=1056,[103]=1632,[104]=1601,[105]=576,[106]=672,[107]=1408,[108]=576,[109]=2496,[110]=1601,[111]=1600,[112]=1632,[113]=1632,[114]=1280,[115]=1600,[116]=1376,[117]=1601,[118]=1600,[119]=2240,[120]=1628,[121]=1568,[122]=1472,[123]=960,[124]=448,[125]=960,[126]=1152,[160]=0,[161]=448,[162]=1601,[163]=1663,[164]=1280,[165]=2048,[166]=448,[167]=1504,[168]=1088,[169]=1920,[170]=1600,[171]=1344,[172]=1216,[174]=1920,[175]=1024,[176]=1280,[177]=1344,[178]=1344,[179]=1471,[180]=960,[181]=1601,[182]=1984,[183]=448,[184]=640,[185]=896,[186]=1664,[187]=1344,[188]=2848,[189]=2880,[190]=3072,[191]=1856,[192]=2304,[193]=2304,[194]=2304,[195]=2304,[196]=2304,[197]=2304,[198]=3072,[199]=2111,[200]=1792,[201]=1792,[202]=1792,[203]=1792,[204]=448,[205]=448,[206]=448,[207]=448,[208]=2112,[209]=2193,[210]=2240,[211]=2240,[212]=2240,[213]=2240,[214]=2240,[215]=1344,[216]=2241,[217]=2113,[218]=2113,[219]=2113,[220]=2113,[221]=2176,[222]=1920,[223]=2048,[224]=1600,[225]=1600,[226]=1600,[227]=1600,[228]=1600,[229]=1600,[230]=2752,[231]=1601,[232]=1600,[233]=1600,[234]=1600,[235]=1600,[236]=448,[237]=448,[238]=448,[239]=448,[240]=1984,[241]=1602,[242]=1664,[243]=1664,[244]=1664,[245]=1664,[246]=1664,[247]=1280,[248]=1664,[249]=1602,[250]=1602,[251]=1602,[252]=1602,[253]=1568,[254]=1600,[255]=1568,[256]=2304,[257]=1600,[260]=2304,[261]=1600,[264]=2111,[265]=1601,[266]=2111,[267]=1601,[268]=2112,[269]=1601,[272]=2112,[273]=1664,[274]=1792,[275]=1600,[278]=1792,[279]=1600,[280]=1792,[281]=1600,[282]=1792,[283]=1600,[284]=2177,[285]=1664,[286]=2177,[287]=1664,[288]=2177,[289]=1664,[290]=2177,[292]=2048,[293]=1601,[296]=448,[297]=448,[298]=448,[299]=448,[300]=448,[301]=448,[302]=448,[303]=448,[304]=448,[305]=448,[306]=2112,[307]=1056,[308]=1664,[309]=608,[310]=2016,[311]=1408,[312]=1408,[313]=1664,[314]=448,[315]=1664,[316]=448,[317]=1664,[318]=448,[319]=1664,[320]=896,[321]=1664,[322]=512,[323]=2193,[324]=1601,[325]=2193,[326]=1601,[327]=2193,[328]=1601,[332]=2241,[333]=1664,[334]=2241,[335]=1664,[336]=2241,[337]=1664,[338]=3520,[339]=2816,[340]=2112,[341]=1344,[342]=2112,[343]=1280,[344]=2112,[345]=1280,[346]=1984,[347]=1600,[348]=1984,[349]=1600,[350]=1984,[351]=1600,[352]=1984,[353]=1600,[354]=1984,[355]=1440,[356]=1984,[357]=1440,[358]=1984,[359]=1440,[360]=2113,[361]=1601,[362]=2113,[363]=1601,[364]=2113,[365]=1601,[366]=2113,[367]=1601,[368]=2113,[369]=1602,[370]=2113,[371]=1601,[372]=3456,[373]=2368,[374]=2200,[375]=1696,[376]=2200,[377]=2046,[378]=1472,[379]=2046,[380]=1472,[381]=2046,[382]=1472,[383]=1600,[393]=2112,[402]=1184,[448]=448,[449]=896,[452]=4158,[453]=3584,[454]=3136,[455]=3328,[456]=2272,[457]=1056,[458]=3857,[459]=2801,[460]=2210,[461]=2304,[462]=1600,[463]=448,[464]=448,[465]=2241,[466]=1664,[467]=2113,[468]=1602,[469]=2113,[470]=1602,[471]=2113,[472]=1602,[473]=2113,[474]=1602,[475]=2113,[476]=1602,[478]=2304,[479]=1600,[480]=2304,[481]=1600,[482]=3200,[483]=3200,[486]=2178,[487]=1664,[488]=2016,[489]=1536,[490]=2241,[491]=1664,[492]=2241,[493]=1664,[496]=608,[497]=4158,[498]=3584,[499]=3136,[500]=2178,[501]=1664,[504]=2193,[505]=1602,[506]=2304,[507]=1600,[508]=3200,[509]=3200,[510]=2241,[511]=1664,[512]=2304,[513]=1600,[514]=2304,[515]=1600,[516]=1792,[517]=1600,[518]=1792,[519]=1600,[520]=448,[521]=448,[522]=448,[523]=448,[524]=2240,[525]=1664,[526]=2241,[527]=1664,[528]=2048,[529]=1408,[530]=2048,[531]=1408,[532]=2113,[533]=1602,[534]=2113,[535]=1602,[536]=1984,[537]=1600,[538]=1984,[539]=1440,[542]=2048,[543]=1602,[550]=2304,[551]=1600,[552]=1792,[553]=1600,[554]=2241,[555]=1664,[556]=2241,[557]=1664,[558]=2241,[559]=1664,[560]=2241,[561]=1664,[562]=2200,[563]=1696,[567]=608,[710]=1088,[711]=1088,[728]=1280,[729]=448,[730]=1280,[731]=640,[732]=1152,[733]=1512,[937]=1472,[960]=448,[8211]=1088,[8212]=1088,[8216]=512,[8217]=512,[8218]=448,[8220]=768,[8221]=832,[8222]=832,[8224]=960,[8225]=960,[8226]=1280,[8230]=1344,[8240]=448,[8249]=896,[8250]=896,[8260]=1023,[8308]=1472,[8364]=2042,[8482]=2752,[8486]=1472,[8706]=1984,[8710]=1664,[8719]=1792,[8721]=1664,[8722]=1472,[8730]=1632,[8734]=2496,[8747]=1089,[8776]=1152,[8800]=1472,[8804]=1152,[8805]=1152,[9674]=1280,[63743]=0,[64257]=1632,[64258]=1632} },
+}
+modules.values = (function()
+-- The values of this machine, from the measures in Measures.inc, in the form
+-- of test.lua. Returns a function that gives them, nil while not yet valid
+
+return function(SKIN)
+    local measures = {}
+    local function get(name)
+        local m = measures[name] or SKIN:GetMeasure(name)
+        measures[name] = m
+        return m
+    end
+    local function num(name) return get(name):GetValue() or 0 end
+    local function str(name) return get(name):GetStringValue() or '' end
+
+    local threads = math.min(128, tonumber(os.getenv('NUMBER_OF_PROCESSORS')) or 1)
+    for k = 1, threads do SKIN:Bang('!EnableMeasure', 'Cpu' .. k) end
+    local arch = ({ AMD64 = 'x64', ARM64 = 'ARM64' })[os.getenv('PROCESSOR_ARCHITECTURE') or ''] or ''
+    local want_updates = SKIN:GetVariable('Updates') == '1'
+    local updates, load = 0, nil
+
+    -- The highest value of the last while, sinking with a half-life
+    local kept = {}
+    local function highest(key, value, half_life, least)
+        kept[key] = math.max(value, (kept[key] or 0) * 0.5 ^ (1 / half_life))
+        return math.max(kept[key], least or 0)
+    end
+
+    local function top(kind, value)
+        local list = {}
+        for i = 1, 3 do
+            local name = str('Top' .. kind .. i)
+            if name ~= '' then list[#list + 1] = { name, value(num('Top' .. kind .. i)) } end
+        end
+        return list
+    end
+
+    -- Answers of info.ps1: started here, read when they are there
+    local function lines(name)
+        local t = {}
+        for k, v in str(name):gmatch('([%w_]+)=([^\r\n]*)') do t[k] = v end
+        return t
+    end
+
+    local function cpu()
+        local c = { total = num('Cpu'), threads = {}, groups = { threads } }
+        for k = 1, threads do c.threads[k] = num('Cpu' .. k) end
+        -- Linux counts running and waiting threads, averaged over a minute
+        local now = c.total / 100 * threads + num('Queue')
+        load = load and load + (now - load) * (1 - math.exp(-1 / 60)) or now
+        c.load = load
+        local base, perf = num('BaseMhz') / 1000, num('Performance')
+        -- virtual machines give absurd values
+        if base > 0 then c.freq = perf > 0 and perf < 300 and base * perf / 100 or base end
+        local kelvin = num('ThermalZone')
+        if kelvin > 283 and kelvin < 393 then c.temp = math.floor(kelvin - 273.15 + 0.5) end
+        c.top = top('CPU', function(v) return v end)
+        return c
+    end
+
+    local function io_top()
+        local io = { read = num('DiskRead') / 1024, write = num('DiskWrite') / 1024 }
+        -- the counters of the processes include network and pipes: no process
+        -- does more than the disks together
+        local list = top('IO', function(v) return math.min(v / 1024, io.read + io.write) end)
+        for i = 1, 3 do
+            local p = list[i] or { '', 0 }
+            io[i] = { name = p[1], rate = p[2], peak = highest('io' .. i, p[2], 20) }
+        end
+        io.scale = highest('io', io[1].rate, 900, 1024)
+        return io
+    end
+
+    local function memory()
+        local total = num('RamTotal')
+        local page = math.max(0, num('CommitTotal') - total)
+        return {
+            ram = { num('Ram'), total },
+            swap = { page * num('PageUsage') / 100, page },
+            top = top('RAM', function(v) return total > 0 and v / total * 100 or 0 end),
+        }
+    end
+
+    -- Fixed drives first; the EFI and the recovery partition fill the places
+    -- that are left
+    local volumes_next = 0
+    local function drives(now)
+        local list = {}
+        for d in ('CDEFGHIJKLMNOPQRSTUVWXYZ'):gmatch('.') do
+            local size = num('Size' .. d)
+            if size > 0 and #list < 4 then
+                local label = d ~= 'C' and str('Label' .. d) or ''
+                list[#list + 1] = { d .. ':' .. (label ~= '' and ' ' .. label or ''),
+                    size - num('Free' .. d), size }
+            end
+        end
+        if #list < 4 then
+            if now >= volumes_next then
+                volumes_next = now + 3600
+                SKIN:Bang('!CommandMeasure', 'InfoVolumes', 'Run')
+            end
+            local info = lines('InfoVolumes')
+            for _, v in ipairs({ { 'EFI', info.system }, { 'Recovery', info.recovery, true } }) do
+                local used, size = (v[2] or ''):match('^(%d+),(%d+)')
+                -- a recovery partition is always nearly full: no warning
+                if used and #list < 4 then
+                    list[#list + 1] = { v[1], tonumber(used), tonumber(size), calm = v[3] }
+                end
+            end
+        end
+        return list
+    end
+
+    local net_key, net_next, totals, wifi_on = nil, 0, nil, nil
+    local function network(now)
+        local iface, ip, kind = str('Adapter'), str('Ip'), num('AdapterType')
+        if num('AdapterState') ~= 1 or iface == '' then
+            net_key = nil
+            return { down = 0, up = 0, max_down = 1, max_up = 1 }
+        end
+        if not ip:match('^%d+%.%d+%.%d+%.%d+$') then ip = nil end
+        local n = { iface = iface, ip = ip, down = num('NetDown') / 1024, up = num('NetUp') / 1024 }
+        -- interface types: 71 WiFi, 243/244 mobile, 23/53/131 PPP and tunnels
+        n.kind = kind == 71 and 'WiFi' or (kind == 243 or kind == 244) and 'Mobile'
+            or (kind == 23 or kind == 53 or kind == 131) and 'VPN' or 'Ethernet'
+        if wifi_on ~= (kind == 71) then
+            wifi_on = kind == 71
+            SKIN:Bang(wifi_on and '!EnableMeasure' or '!DisableMeasure', 'Ssid')
+        end
+        if wifi_on then
+            local s = str('Ssid')
+            n.essid = s ~= '' and s ~= '0' and s or nil
+        end
+        -- another network: ask at once, what was known is no longer true
+        local key = iface .. ' ' .. (ip or '')
+        if key ~= net_key then
+            net_key, net_next, totals, kept.down, kept.up = key, 0, nil, nil, nil
+        end
+        if now >= net_next then
+            net_next = now + 3600
+            SKIN:Bang('!CommandMeasure', 'InfoNet', 'Run')
+            totals = nil
+        end
+        local info = net_next - now < 3598 and lines('InfoNet') or {}
+        if info.adapter == iface then
+            n.ip6, n.public = info.ip6, ip and info.public
+            if not totals and info.total_down then
+                totals = { tonumber(info.total_down) or 0, tonumber(info.total_up) or 0 }
+            elseif totals then
+                totals = { totals[1] + n.down * 1024, totals[2] + n.up * 1024 }
+            end
+        end
+        n.total_down, n.total_up = totals and totals[1], totals and totals[2]
+        n.max_down, n.max_up = highest('down', n.down, 900, 128), highest('up', n.up, 900, 128)
+        n.peak_down, n.peak_up = highest('peak_down', n.down, 20), highest('peak_up', n.up, 20)
+        return n
+    end
+
+    local function span(sec)
+        local d, h, m = math.floor(sec / 86400), math.floor(sec / 3600) % 24, math.floor(sec / 60) % 60
+        return (d > 0 and d .. 'd ' or '') .. h .. 'h ' .. m .. 'm'
+    end
+
+    local function battery()
+        local state = num('PowerStatus')   -- 0: no battery, 1: charging
+        if state == 0 then return nil end
+        local pct, left = num('PowerPercent'), num('PowerLifetime')
+        local on_mains = num('PowerACLine') == 1
+        return {
+            percent = { pct },
+            status = state == 1 and 'charging' or on_mains and 'full' or 'discharging',
+            time = not on_mains and left > 0 and left < 360000 and span(left) or '',
+        }
+    end
+
+    local count, updates_next = 0, 0
+    return function()
+        count = count + 1
+        local now = os.time()
+        -- rates and loads are differences, the first ones are not valid; the
+        -- answers of info.ps1 are waited for, but not for long
+        if count < 8 then
+            local fs, net = drives(now), network(now)
+            if count < 3 or volumes_next > 0 and str('InfoVolumes') == ''
+                or net.iface and str('InfoNet') == '' then return nil end
+        end
+        if want_updates and count > 30 and now >= updates_next then
+            updates_next = now + 6 * 3600
+            SKIN:Bang('!CommandMeasure', 'InfoUpdates', 'Run')
+        end
+        updates = tonumber(lines('InfoUpdates').updates) or updates
+        return {
+            cpu = cpu(), io = io_top(), memory = memory(), fs = drives(now), net = network(now),
+            battery = battery(),
+            system = { name = str('Product') .. '  ' .. arch, uptime = span(num('Uptime')), updates = updates },
+        }
+    end
+end
+
+end)()
+modules.test = function()
+-- Fixed values, for hardware the machine lacks and for screenshots.
+-- Only documentation addresses here. Sizes in bytes, rates in KiB/s.
+local G, M = 1024 ^ 3, 1024 ^ 2
+local threads = {}
+for k = 1, 16 do threads[k] = (k * 37) % 100 end
+return {
+    cpu = {
+        total = 37.25, load = 3.42, freq = 3.61, temp = 71,
+        threads = threads, groups = { 8, 8 },
+        top = { { 'firefox.exe', 12.25 }, { 'explorer.exe', 3.5 }, { 'dwm.exe', 0.75 } },
+    },
+    io = {
+        scale = 3200, write = 1840, read = 96.5,
+        { name = 'MsMpEng.exe', rate = 2900, peak = 3100 },
+        { name = 'firefox.exe', rate = 1200, peak = 1900 },
+        { name = 'System', rate = 220, peak = 900 },
+    },
+    memory = {
+        ram = { 13.42 * G, 31.82 * G }, swap = { 0.52 * G, 4.75 * G },
+        top = { { 'firefox.exe', 8.14 }, { 'MsMpEng.exe', 2.35 }, { 'explorer.exe', 1.27 } },
+    },
+    fs = {
+        { 'C:', 184.09 * G, 475.79 * G }, { 'D:', 881.5 * G, 931.51 * G },
+        { 'E:', 8.89 * M, 123.71 * M }, { 'Backup', 1.2 * 1024 * G, 3.64 * 1024 * G },
+    },
+    net = {
+        kind = 'WiFi', iface = 'WLAN', essid = 'Grapes on the terrace_5GHz',
+        down = 9870, up = 1060, max_down = 12500, max_up = 1500,
+        peak_down = 11800, peak_up = 1280,
+        total_down = 377 * G, total_up = 42.3 * G,
+        ip = '192.0.2.20', public = '203.0.113.77', levels = 2,
+        ip6 = '2001:db8:c0de:2200:4a1f:9bff:fe33:e801',
+    },
+    battery = { percent = { 65 }, status = 'discharging', time = '3h 12m' },
+    system = { name = 'Windows 11 Pro  x64', uptime = '14h 58m', updates = 2 },
+}
+
+end
+
 --[[
 grapes for Rainmeter: a new implementation of the drawing of conky-grapes
 (grapes.lua there, by londonali1010, La-Manoue, popi and others). GPLv3.
@@ -138,7 +385,7 @@ end
 
 -- Baseline that centres digits of this size on height y
 local function mid(y, size, font)
-    return y + fonts[font or 'Play'].height(48) * (size or 10) / 2
+    return y + fonts[font or 'Play'].digit * (size or 10) / 2
 end
 
 --------------------------------------------------------------- helpers ----
@@ -564,7 +811,7 @@ end
 
 ---------------------------------------------------------- show and hide ----
 
-local collapsed, slide = false, nil
+local collapsed, slide, shown = false, nil, false
 
 -- The bar is another skin: it gets the state and the colour when they change
 local told
@@ -628,10 +875,13 @@ end
 ------------------------------------------------------------------ main ----
 
 function Initialize()
-    local res = SKIN:GetVariable('@')
-    local load_font = dofile(res .. 'ttf.lua')
-    fonts.Play = load_font(res .. 'Fonts/Play-Regular.ttf')
-    fonts.Michroma = load_font(res .. 'Fonts/Michroma.ttf')
+    for name, m in pairs(modules.metrics) do
+        fonts[name] = {
+            ascent = m.ascent / m.em, digit = m.digit / m.em,
+            -- not in this font: Windows takes another one, mostly wider
+            advance = function(c) return m.widths[c] and m.widths[c] / m.em or c >= 0x2e80 and 1 or 0.6 end,
+        }
+    end
     local function colour(name) return tonumber(SKIN:GetVariable(name, ''), 16) end
     S = {
         scale = tonumber(SKIN:GetVariable('Scale')) or 1.3,
@@ -647,11 +897,11 @@ function Initialize()
     collapsed = SKIN:GetVariable('Collapsed') == '1'
     -- without the dark box, light rings would vanish on light pictures
     S.bare = SKIN:GetVariable('Theme') == 'auto' and not S.back
-    set_colours('', '')
+    set_colours('', '', SKIN:GetVariable('Light'))
     if SKIN:GetVariable('Test') == '1' then
-        V = dofile(res .. 'test.lua')
+        V = modules.test()
     else
-        read_values = dofile(res .. 'values.lua')(SKIN)
+        read_values = modules.values(SKIN)
     end
 end
 
@@ -687,7 +937,14 @@ end
 
 function take_colours()   -- when info.ps1 has finished
     local out = SKIN:GetMeasure('InfoColour'):GetStringValue()
-    set_colours(out:match('rings=(%x+)') or '', out:match('titles=(%x+)') or '', out:match('light=(%d+)'))
+    local rings, titles, light = out:match('rings=(%x+)'), out:match('titles=(%x+)'), out:match('light=(%d+)')
+    if not (rings and titles and light) then return end
+    set_colours(rings, titles, light)
+    -- kept for the next start, so that it does not begin in another colour
+    local file = SKIN:GetVariable('@') .. 'Themes\\auto.inc'
+    for key, value in pairs({ Rings = rings, Titles = titles, Light = light }) do
+        if SKIN:GetVariable(key) ~= value then SKIN:Bang('!WriteKeyValue', 'Variables', key, value, file) end
+    end
 end
 
 local function watch_picture()
@@ -719,6 +976,12 @@ function Update()
         hide_all()
     else
         draw_all()
+    end
+    if not shown then   -- values are there: fade in, the bar too
+        shown = true
+        show_now()
+        SKIN:Bang('!ShowFade')
+        SKIN:Bang('!ShowFade', SKIN:GetVariable('ROOTCONFIG') .. '\\Bar')
     end
     return n_text
 end

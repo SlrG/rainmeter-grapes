@@ -1,3 +1,4 @@
+-- Made by tools/build.py from src/, change it there
 -- The bar at the edge of the screen that shows and hides the widget
 
 local k, panel, alpha, transparent
@@ -47,17 +48,6 @@ local function draw()
     SKIN:Bang('!Redraw')
 end
 
--- Called by grapes.lua
-function state(is_collapsed, new_colour)
-    collapsed, colour = is_collapsed, new_colour
-    draw()
-end
-
-function hover(on)
-    hovered = on
-    draw()
-end
-
 -- A size of monitor n (0 = the primary one), nil if there is no such monitor
 local function size(name, n)
     local v = '#' .. name .. (n > 0 and '@' .. n or '') .. '#'
@@ -77,6 +67,22 @@ local function place()
     for _, config in ipairs({ root, root .. '\\Bar' }) do
         SKIN:Bang('!SetWindowPosition', '100%' .. at, string.format('%.3f%%%s', y, at), '100%', '50%', config)
     end
+end
+
+-- Called by grapes.lua
+local in_place = false
+function state(is_collapsed, new_colour)
+    if not in_place then   -- now both skins are there
+        in_place = true
+        place()
+    end
+    collapsed, colour = is_collapsed, new_colour
+    draw()
+end
+
+function hover(on)
+    hovered = on
+    draw()
 end
 
 -- From the menu
@@ -99,7 +105,6 @@ function Initialize()
 end
 
 function Update()
-    place()
     draw()
     return 0
 end

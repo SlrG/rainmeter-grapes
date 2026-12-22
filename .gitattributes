@@ -1,1 +1,2 @@
-Grapes/@Resources/main.lua working-tree-encoding=UTF-16LE-BOM -text diff
+# UTF-16 for Rainmeter, UTF-8 in the repository
+Grapes/@Resources/*.lua working-tree-encoding=UTF-16LE-BOM -text diff linguist-generated

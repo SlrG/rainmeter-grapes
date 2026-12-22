@@ -47,9 +47,11 @@ Found out with Rainmeter 5.0.1 on Windows 11:
 - Turned characters: `TransformationMatrix`
 - `Update=16` gave about 39 updates per second in the test machine, enough for
   the fade-in
-- Scripts: UTF-8 works if the script file itself is UTF-16. Only the loader
-  `main.lua` is, the rest stays UTF-8. `SKIN` exists from `Initialize` on
-- Scripts cannot measure texts, so `ttf.lua` reads the widths from the fonts
+- Scripts: UTF-8 works if the script file itself is UTF-16. `SKIN` exists from
+  `Initialize` on. `io.open` and `loadfile` fail if the path of the skin has
+  characters outside ASCII, such as in a user name; the script file itself is
+  loaded. So the sources in `src/` are put together by `tools/build.py` into
+  one file, with the widths of the characters, as scripts cannot measure texts
 - Nearly all values come from measures of Rainmeter. Only the totals since the
   start, IPv6, the public address and the updates need PowerShell (`info.ps1`)
 - Load: running and waiting threads (total load and processor queue), averaged
@@ -59,18 +61,18 @@ Found out with Rainmeter 5.0.1 on Windows 11:
   translucent box is more readable than all of them and costs nothing
 - Theme auto: `info.ps1` finds the main hue of the desktop picture behind the
   widget and makes it light enough for the dark box. In the transparent look the
-  empty part of the rings is a dark shade of it, darker on a light picture. Asked for only when the registry names another
-  picture. Tried with Spotlight pictures, not yet with a slide show
+  empty part of the rings is a dark shade of it, darker on a light picture.
+  Asked for only when the registry names another picture. Tried with Spotlight
+  pictures, not yet with a slide show
 - `#WORKAREAY#` is not known in formulas for the window position, hence a
   percentage that leaves room for the taskbar
 - The widget lets clicks through to the desktop (`ClickThrough`, active as soon
   as the mouse moves over it). That holds for a whole skin, so the bar that
   shows and hides it is a skin of its own, `Bar/Bar.ini`, started by the main one
+- Start: hidden until the values are valid (at most 8 updates), then `!ShowFade` within a second. The
+  last colour of the picture is kept, or it would change just after that
 - EFI and recovery partition can be read without administrator rights
 - Window positions are multiplied by the display scaling too
-- Open: `loadfile` and `io.open` fail if the path of the skin has characters
-  outside ASCII (tried with "ä" and "日"), such as in a user name. To be solved
-  before the package
 
 ## Steps
 

@@ -174,9 +174,14 @@ return function(SKIN)
     local count, updates_next = 0, 0
     return function()
         count = count + 1
-        -- rates and loads are differences, the first ones are not valid
-        if count < 3 then return nil end
         local now = os.time()
+        -- rates and loads are differences, the first ones are not valid; the
+        -- answers of info.ps1 are waited for, but not for long
+        if count < 8 then
+            local fs, net = drives(now), network(now)
+            if count < 3 or volumes_next > 0 and str('InfoVolumes') == ''
+                or net.iface and str('InfoNet') == '' then return nil end
+        end
         if want_updates and count > 30 and now >= updates_next then
             updates_next = now + 6 * 3600
             SKIN:Bang('!CommandMeasure', 'InfoUpdates', 'Run')
