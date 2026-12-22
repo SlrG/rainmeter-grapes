@@ -7,17 +7,17 @@ return {
     cpu = {
         total = 37.25, load = 3.42, freq = 3.61, temp = 71,
         threads = threads, groups = { 8, 8 },
-        top = { { 'firefox.exe', 12.25 }, { 'explorer.exe', 3.5 }, { 'dwm.exe', 0.75 } },
+        top = { { 'firefox', 12.25 }, { 'explorer', 3.5 }, { 'dwm', 0.75 } },
     },
     io = {
         scale = 3200, write = 1840, read = 96.5,
-        { name = 'MsMpEng.exe', rate = 2900, peak = 3100 },
-        { name = 'firefox.exe', rate = 1200, peak = 1900 },
+        { name = 'MsMpEng', rate = 2900, peak = 3100 },
+        { name = 'firefox', rate = 1200, peak = 1900 },
         { name = 'System', rate = 220, peak = 900 },
     },
     memory = {
         ram = { 13.42 * G, 31.82 * G }, swap = { 0.52 * G, 4.75 * G },
-        top = { { 'firefox.exe', 8.14 }, { 'MsMpEng.exe', 2.35 }, { 'explorer.exe', 1.27 } },
+        top = { { 'firefox', 8.14 }, { 'MsMpEng', 2.35 }, { 'explorer', 1.27 } },
     },
     fs = {
         { 'C:', 184.09 * G, 475.79 * G }, { 'D:', 881.5 * G, 931.51 * G },

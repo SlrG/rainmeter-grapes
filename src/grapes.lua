@@ -735,7 +735,9 @@ local function watch_picture()
     SKIN:Bang('!CommandMeasure', 'InfoColour', 'Run')
 end
 
+local updates = 0
 function Update()
+    updates = updates + 1
     if SKIN:GetVariable('Theme') == 'auto' then watch_picture() end
     if read_values then V = read_values() end
     if not V then return 0 end   -- nothing is shown until the values are valid
@@ -746,7 +748,9 @@ function Update()
     else
         draw_all()
     end
-    if not shown then   -- values are there: fade in, the bar too
+    -- Values are there: fade in, the bar too. Not in the first update, which
+    -- comes before OnRefreshAction hides the skin
+    if not shown and updates > 1 then
         shown = true
         show_now()
         SKIN:Bang('!ShowFade')
