@@ -45,6 +45,6 @@ The scripts are made from `src/` by `python3 tools/build.py`; run it after a cha
 
 ## License
 
-[GPLv3](LICENSE). The design is based on conky-grapes by popindavibe.
+[GPLv3](LICENSE). The design is based on [conky-grapes by popindavibe](https://github.com/popindavibe/conky-grapes).
 
 The fonts in `Grapes/@Resources/Fonts/` are not made for this project: Play (Jonas Hecksher, Playtypes, e-types AS) and Michroma (Vernon Adams) are under the SIL Open Font License 1.1, see the `OFL-*.txt` files next to them.
