@@ -2,6 +2,8 @@
 
 The grape-shaped system monitor [conky-grapes](https://github.com/SlrG/conky-grapes) as a skin for [Rainmeter](https://www.rainmeter.net/) on Windows.
 
+**On Linux?** Use the original for conky: [conky-grapes](https://github.com/SlrG/conky-grapes).
+
 | Look `transparent`, theme `blue` | Look `panel`, theme `silver` |
 |---|---|
 | ![transparent look](docs/images/transparent.png) | ![panel look](docs/images/panel.png) |
