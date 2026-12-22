@@ -38,6 +38,22 @@ To find out first:
 - Can Rainmeter load the fonts from the skin's `@Resources/Fonts`, also Michroma?
 - How do Lua script measures read text files with UTF-8 (WiFi names)?
 
+Found out with Rainmeter 5.0.1 on Windows 11:
+
+- Shape meters draw the rings as smoothly as cairo. Rainmeter scales the whole
+  skin with the display scaling of Windows, on top of `Scale`
+- Both fonts load from `@Resources/Fonts`. While the skin is loaded, the font
+  files are locked and cannot be replaced
+- Turned characters: `TransformationMatrix`
+- `Update=16` gave about 39 updates per second in the test machine, enough for
+  the fade-in
+- Scripts: UTF-8 works if the script file itself is UTF-16. Only the loader
+  `main.lua` is, the rest stays UTF-8. `SKIN` exists from `Initialize` on
+- Scripts cannot measure texts, so `ttf.lua` reads the widths from the fonts
+- Open: `loadfile` and `io.open` fail if the path of the skin has characters
+  outside ASCII (tried with "ä" and "日"), such as in a user name. To be solved
+  before the package
+
 ## Steps
 
 1. Skeleton: canvas of 512 x 598 with a scale factor, fonts, one theme
