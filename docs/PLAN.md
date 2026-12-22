@@ -3,7 +3,8 @@
 Goal: the design of conky-grapes (state of December 2026) as a Rainmeter skin.
 It is a new implementation: `grapes.lua` draws with cairo and reads `/proc` and
 `/sys`, neither exists in Rainmeter. The points below are assumptions until
-they have been tried on Windows.
+they have been tried on Windows. Sizes, colours and decisions about the look are in
+[DESIGN.md](DESIGN.md).
 
 ## Can be carried over
 
@@ -20,6 +21,22 @@ they have been tried on Windows.
 - Load average: does not exist; processor queue length instead, or no ring
 - P and E cores, NAT levels, DS-Lite / CGNAT, pending updates: own scripts
 - Peak values along the ring: every character placed and rotated on its own
+
+## Needed before the first step
+
+- A Windows test machine with a snapshot to go back to
+- Rainmeter, current release
+- Remote access for development (OpenSSH server) and a signed-in desktop
+  session, so that the skin can be seen and photographed
+
+To find out first:
+
+- Is WebParser, WiFiStatus, UsageMonitor, SysInfo and PowerPlugin enough for
+  the values, or are scripts needed (RunCommand with PowerShell)?
+- Do the Shape meters draw rings in the quality of cairo, at any scale?
+- How fast can a skin redraw? Needed for the fade-in and the clock
+- Can Rainmeter load the fonts from the skin's `@Resources/Fonts`, also Michroma?
+- How do Lua script measures read text files with UTF-8 (WiFi names)?
 
 ## Steps
 
