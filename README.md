@@ -5,3 +5,5 @@ The grape-shaped system monitor [conky-grapes](https://github.com/SlrG/conky-gra
 **Status: planning, there is no skin yet.** See [docs/PLAN.md](docs/PLAN.md).
 
 The design is based on conky-grapes by popindavibe. License: [GPLv3](LICENSE).
+
+The fonts in `fonts/` are not made for this project: Play (Jonas Hecksher, Playtypes, e-types AS) and Michroma (Vernon Adams) are under the SIL Open Font License 1.1, see the `OFL-*.txt` files next to them.
