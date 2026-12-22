@@ -466,7 +466,8 @@ local function draw_network()
         peak(cx, cy, 51, 15, n.peak_down / n.max_down, n.peak_down, 8)
         peak(cx, cy, 36, 10, n.peak_up / n.max_up, n.peak_up, 7)
         network_symbol(xt, cy - 1)
-        text(xi, mid(cy - 1), fit(n.iface, x2 - xi))
+        -- the adapter is mostly called Ethernet too, the network says more
+        text(xi, mid(cy - 1), fit(n.kind == 'Ethernet' and n.name or n.iface, x2 - xi))
     end
     if n.iface and n.essid then
         disc(xt + 4.5, cy + 14, 1.1, S.text)

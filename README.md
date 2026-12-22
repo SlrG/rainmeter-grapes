@@ -7,6 +7,7 @@ The grape-shaped system monitor [conky-grapes](https://github.com/SlrG/conky-gra
 A click on the bar at the right edge of the screen (only an arrow in the transparent look) hides and shows the widget. A right click on it offers two looks: a translucent panel, or transparent with a shadow behind the texts, and moves the widget to the next monitor. Everything else is in `Grapes/@Resources/Settings.inc`.
 
 The scripts are made from `src/` by `python3 tools/build.py`; run it after a change there.
+`python3 tools/package.py` does that too and makes the installer `dist/Grapes_<version>.rmskin`.
 
 The design is based on conky-grapes by popindavibe. License: [GPLv3](LICENSE).
 

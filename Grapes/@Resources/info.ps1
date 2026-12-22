@@ -1,6 +1,6 @@
 # What Rainmeter has no measure for, as lines of "key=value".
 #   net <adapter> <1 = ask for the public address>
-#                   bytes since the start of the adapter, IPv6 and public address
+#                   name of the network, bytes since the start of the adapter, IPv6 and public address
 #   cores           efficiency class of every thread, the highest is the fastest
 #   colour <x,y,width,height,ratio> [file]
 #                   ring and title colour that suit the desktop picture behind
@@ -41,6 +41,8 @@ function Get-HopKind([byte[]]$a) {
 
 if ($what -eq 'net') {
     "adapter=$adapter"
+    $n = Get-NetConnectionProfile -InterfaceAlias $adapter | Select-Object -First 1
+    if ($n) { "name=$($n.Name)" }
     $s = Get-NetAdapterStatistics -Name $adapter
     if ($s) { "total_down=$($s.ReceivedBytes)"; "total_up=$($s.SentBytes)" }
     # global addresses only (2000::/3), the lasting one before the temporary ones

@@ -229,6 +229,7 @@ return function(SKIN)
         end
         local info = net_next - now < 3598 and lines('InfoNet') or {}
         if info.adapter == iface then
+            n.name = info.name
             n.ip6, n.public = info.ip6, ip and info.public
             n.nat, n.levels = ip and info.nat, tonumber(info.levels)
             if not totals and info.total_down then
@@ -794,7 +795,8 @@ local function draw_network()
         peak(cx, cy, 51, 15, n.peak_down / n.max_down, n.peak_down, 8)
         peak(cx, cy, 36, 10, n.peak_up / n.max_up, n.peak_up, 7)
         network_symbol(xt, cy - 1)
-        text(xi, mid(cy - 1), fit(n.iface, x2 - xi))
+        -- the adapter is mostly called Ethernet too, the network says more
+        text(xi, mid(cy - 1), fit(n.kind == 'Ethernet' and n.name or n.iface, x2 - xi))
     end
     if n.iface and n.essid then
         disc(xt + 4.5, cy + 14, 1.1, S.text)

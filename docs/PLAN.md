@@ -79,6 +79,9 @@ Found out with Rainmeter 5.0.1 on Windows 11:
 - NAT levels, DS-Lite and CGNAT: six pings with a time to live of 1 to 6
 - Core kinds: `GetSystemCpuSetInformation`. Windows may number P and E cores
   alternately, so the threads are sorted by kind. Tried with made-up kinds only
+- Package: `tools/package.py` makes the `.rmskin` without Windows. The installer
+  keeps the settings of the user (`VariableFiles`). Started by hand it needs the
+  path in quotation marks, else it calls the package invalid
 - EFI and recovery partition can be read without administrator rights
 - Window positions are multiplied by the display scaling too
 

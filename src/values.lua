@@ -220,6 +220,7 @@ return function(SKIN)
         end
         local info = net_next - now < 3598 and lines('InfoNet') or {}
         if info.adapter == iface then
+            n.name = info.name
             n.ip6, n.public = info.ip6, ip and info.public
             n.nat, n.levels = ip and info.nat, tonumber(info.levels)
             if not totals and info.total_down then
