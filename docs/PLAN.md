@@ -54,8 +54,19 @@ Found out with Rainmeter 5.0.1 on Windows 11:
   start, IPv6, the public address and the updates need PowerShell (`info.ps1`)
 - Load: running and waiting threads (total load and processor queue), averaged
   over a minute like on Linux
-- A blurred shadow behind the texts took 15 % of a processor core, everything
-  else less than 2 %. A translucent box is as readable and costs nothing
+- A blurred shadow behind the texts took about 14 % of a processor core (one
+  layer 7 %), a plain dark edge 3 to 4 %, the widget without them 2 %. A
+  translucent box is more readable than all of them and costs nothing
+- Theme auto: `info.ps1` finds the main hue of the desktop picture behind the
+  widget and makes it light enough for the dark box. In the transparent look the
+  empty part of the rings is a dark shade of it, darker on a light picture. Asked for only when the registry names another
+  picture. Tried with Spotlight pictures, not yet with a slide show
+- `#WORKAREAY#` is not known in formulas for the window position, hence a
+  percentage that leaves room for the taskbar
+- The widget lets clicks through to the desktop (`ClickThrough`, active as soon
+  as the mouse moves over it). That holds for a whole skin, so the bar that
+  shows and hides it is a skin of its own, `Bar/Bar.ini`, started by the main one
+- EFI and recovery partition can be read without administrator rights
 - Window positions are multiplied by the display scaling too
 - Open: `loadfile` and `io.open` fail if the path of the skin has characters
   outside ASCII (tried with "ä" and "日"), such as in a user name. To be solved

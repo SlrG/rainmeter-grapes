@@ -7,7 +7,7 @@ Rings become shapes (one Shape meter per section), texts take String meters
 from a stock. Only what has changed is sent to Rainmeter.
 ]]
 
-local PAD_L, BASE_W = 12, 512
+local PAD_L, BASE_W, BASE_H = 12, 512, 598
 local SECTIONS = { 'Back', 'Cpu', 'Io', 'Memory', 'Filesystem', 'Network', 'Battery', 'Clock' }
 local TEXTS = 160      -- String meters in Meters.inc
 
@@ -16,6 +16,8 @@ local S, fonts, V, read_values = {}, {}, nil, nil
 ---------------------------------------------------------- drawing layer ----
 
 local shapes, n_text = nil, 0
+local shift = 0        -- pixels the widget is moved to the right (0 = open)
+local placed = {}      -- where the texts are when it is open
 local sent = {}        -- what Rainmeter already knows
 
 local function send(meter, option, value)
@@ -94,6 +96,11 @@ local function width(s, size, font)
     return w * (size or 10)
 end
 
+local function place(i)
+    local p = placed[i]
+    send('T' .. i, 'TransformationMatrix', string.format('%s%.3f;%.3f', p[1], p[2] + shift, p[3]))
+end
+
 -- Text with its baseline starting at x, y, turned by a (radians)
 local function put(x, y, s, size, colour, font, a)
     if s == '' then return end
@@ -107,12 +114,16 @@ local function put(x, y, s, size, colour, font, a)
     send(m, 'FontFace', font)
     send(m, 'FontSize', string.format('%.3f', size * S.scale * 0.75))   -- points
     send(m, 'FontColor', rgba(colour or S.text))
-    send(m, 'TransformationMatrix', string.format('%.5f;%.5f;%.5f;%.5f;%.3f;%.3f',
-        c, si, -si, c, sx(x) + si * up, sy(y) - c * up))
-    if S.shadow then   -- twice, one alone is too faint
-        local soft = string.format('Shadow | 0 | 0 | %.2f | %s', 1.6 * S.scale, rgba(S.shadow))
-        send(m, 'InlineSetting', soft)
-        send(m, 'InlineSetting2', soft)
+    placed[n_text] = { string.format('%.5f;%.5f;%.5f;%.5f;', c, si, -si, c), sx(x) + si * up, sy(y) - c * up }
+    place(n_text)
+    if S.shadow and S.shadow_soft > 0 then
+        for i = 1, S.shadow_soft do
+            send(m, i == 1 and 'InlineSetting' or 'InlineSetting' .. i,
+                string.format('Shadow | 0 | 0 | %.2f | %s', 1.6 * S.scale, rgba(S.shadow)))
+        end
+    elseif S.shadow then
+        send(m, 'StringEffect', 'Border')
+        send(m, 'FontEffectColor', rgba(S.shadow, 0.45))
     end
     send(m, 'Hidden', '0')
 end
@@ -135,7 +146,9 @@ end
 local function trim(s) return (s or ''):match('^%s*(.-)%s*$') end
 
 local function ring(x, y, r, th, a0, a1, frac, colour, bg_alpha)
-    arc(x, y, r, th, a0, a1, S.ring_bg, (bg_alpha or 0.7) * S.ring_bg_alpha)
+    -- the rings get fainter towards the middle
+    bg_alpha = 1 - (1 - (bg_alpha or 0.7)) * S.ring_fade
+    arc(x, y, r, th, a0, a1, S.ring_bg, bg_alpha * S.ring_bg_alpha)
     frac = math.max(0, math.min(1, frac or 0))
     arc(x, y, r, th, a0, a0 + frac * (a1 - a0), colour or S.rings, 0.85)
 end
@@ -288,11 +301,14 @@ end
 
 -------------------------------------------------------------- sections ----
 
--- A box behind everything, if one is set
+-- The panel: round corners on the left only, on the right it joins the bar
 local function draw_back()
     if not S.back then return end
-    add(string.format('Rectangle 0,0,%.3f,%.3f,%.3f | StrokeWidth 0 | Fill Color %s',
-        BASE_W * S.scale, 598 * S.scale, 14 * S.scale, rgba(S.back, S.back_alpha)))
+    local w, h, r = BASE_W * S.scale, BASE_H * S.scale, 14 * S.scale
+    send('ShapeBack', 'Panel', string.format('%.2f,0 | LineTo %.2f,0 | LineTo %.2f,%.2f | LineTo %.2f,%.2f'
+        .. ' | ArcTo 0,%.2f,%.2f,%.2f,0,0,0 | LineTo 0,%.2f | ArcTo %.2f,0,%.2f,%.2f,0,0,0 | ClosePath 1',
+        r, w, w, h, r, h, h - r, r, r, r, r, r, r))
+    add('Path Panel | StrokeWidth 0 | Fill Color ' .. rgba(S.back, S.back_alpha))
 end
 
 local function cpu_radius(k, count)
@@ -405,7 +421,8 @@ local function draw_filesystems()
     local xl, digits = x2, int_digits(values)
     for k, fs in ipairs(V.fs) do
         local r, used = 64.5 - (k - 0.5) * 12.5, fs[3] > 0 and fs[2] / fs[3] * 100 or 0
-        ring(cx, cy, r, 11, 0, 240, used / 100, level_colour(used, 93, 98), 0.8 - (k - 1) * 0.15)
+        ring(cx, cy, r, 11, 0, 240, used / 100, fs.calm and S.rings or level_colour(used, 93, 98),
+            0.8 - (k - 1) * 0.15)
         xl = math.min(xl, amounts(x2, mid(cy - r), values[k], digits))
     end
     for k, fs in ipairs(V.fs) do
@@ -545,6 +562,69 @@ local function draw_system()
     text(x, 581, up, 10, S.text, 'c')
 end
 
+---------------------------------------------------------- show and hide ----
+
+local collapsed, slide = false, nil
+
+-- The bar is another skin: it gets the state and the colour when they change
+local told
+local function tell_bar()
+    local call = string.format("state(%s, '%06x')", tostring(collapsed), S.title)
+    if call == told then return end
+    told = call
+    SKIN:Bang('!CommandMeasure', 'Script', call, SKIN:GetVariable('ROOTCONFIG') .. '\\Bar')
+end
+
+local function draw_all()
+    n_text = 0
+    local draw = { draw_back, draw_cpu, draw_io, draw_memory, draw_filesystems, draw_network, draw_battery, draw_clock }
+    for i, name in ipairs(SECTIONS) do
+        section(name, draw[i])
+        send('Shape' .. name, 'Hidden', '0')
+    end
+    draw_system()
+    for i = n_text + 1, TEXTS do send('T' .. i, 'Hidden', '1') end
+end
+
+local function move(x)
+    shift = x
+    for _, name in ipairs(SECTIONS) do send('Shape' .. name, 'X', string.format('%.2f', x)) end
+    for i = 1, math.min(n_text, TEXTS) do place(i) end
+end
+
+local function show_now()
+    SKIN:Bang('!UpdateMeter', '*')
+    SKIN:Bang('!Redraw')
+end
+
+-- What is outside costs nothing
+local function hide_all()
+    for _, name in ipairs(SECTIONS) do send('Shape' .. name, 'Hidden', '1') end
+    for i = 1, TEXTS do send('T' .. i, 'Hidden', '1') end
+end
+
+function toggle()
+    if not V then return end
+    collapsed = not collapsed
+    SKIN:Bang('!WriteKeyValue', 'Variables', 'Collapsed', collapsed and '1' or '0', SKIN:GetVariable('@') .. 'Settings.inc')
+    tell_bar()
+    if not collapsed then draw_all() end
+    slide = { from = shift, to = collapsed and BASE_W * S.scale or 0, start = os.clock() }
+    SKIN:Bang('!CommandMeasure', 'Slide', 'Stop 1')
+    SKIN:Bang('!CommandMeasure', 'Slide', 'Execute 1')
+end
+
+function slide_step()
+    if not slide then return end
+    local p = math.min(1, (os.clock() - slide.start) / 0.3)
+    move(slide.from + (slide.to - slide.from) * p * p * (3 - 2 * p))   -- starts and ends gently
+    if p == 1 then
+        slide = nil
+        if collapsed then hide_all() end
+    end
+    show_now()
+end
+
 ------------------------------------------------------------------ main ----
 
 function Initialize()
@@ -555,12 +635,19 @@ function Initialize()
     local function colour(name) return tonumber(SKIN:GetVariable(name, ''), 16) end
     S = {
         scale = tonumber(SKIN:GetVariable('Scale')) or 1.3,
-        back = colour('Background'), shadow = colour('Shadow'),
-        back_alpha = tonumber(SKIN:GetVariable('BackgroundAlpha')) or 1,
+        panel = colour('PanelColour') or 0x101418,
+        shadow_soft = tonumber(SKIN:GetVariable('ShadowSoft', '0')) or 0,
+        back_alpha = tonumber(SKIN:GetVariable('PanelAlpha')) or 0.55,
         rings = colour('Rings'), title = colour('Titles'), text = colour('Text'),
         ring_bg = colour('RingBg'), ring_bg_alpha = tonumber(SKIN:GetVariable('RingBgAlpha')),
+        ring_fade = 1, dim = 0.36,
         warn = 0xff7200, crit = 0xff000d,
     }
+    if SKIN:GetVariable('Look') == 'transparent' then S.shadow = colour('Shadow') else S.back = S.panel end
+    collapsed = SKIN:GetVariable('Collapsed') == '1'
+    -- without the dark box, light rings would vanish on light pictures
+    S.bare = SKIN:GetVariable('Theme') == 'auto' and not S.back
+    set_colours('', '')
     if SKIN:GetVariable('Test') == '1' then
         V = dofile(res .. 'test.lua')
     else
@@ -568,13 +655,70 @@ function Initialize()
     end
 end
 
+-- Theme auto: colours of the desktop picture, asked for when it changes
+local picture
+
+-- The empty part of the rings on a bare picture, made from the ring colour
+local function empty_rings()
+    if not S.bare then return end
+    local c = { math.floor(S.rings / 65536) % 256, math.floor(S.rings / 256) % 256, S.rings % 256 }
+    local style, alpha = SKIN:GetVariable('EmptyRings'), 1
+    local sum = math.max(c[1], c[2], c[3]) + math.min(c[1], c[2], c[3])
+    local function mix(f) return math.floor(f(c[1])) * 65536 + math.floor(f(c[2])) * 256 + math.floor(f(c[3])) end
+    if style == 'shade' then           -- the same hue, dark
+        S.ring_bg = mix(function(v) return v * S.dim end)
+    elseif style == 'contrast' then    -- the opposite hue, dark
+        S.ring_bg = mix(function(v) return (sum - v) * 0.42 end)
+    elseif style == 'tint' then        -- the same colour, translucent
+        S.ring_bg, alpha = S.rings, 0.5
+    else
+        S.ring_bg = 0x3a3f45
+    end
+    S.ring_bg_alpha, S.ring_fade = alpha, 0.92
+end
+
+function set_colours(rings, titles, light)
+    -- darker empty rings on a light picture, lighter ones on a dark picture
+    light = tonumber(light)
+    if light then S.dim = math.max(0.28, math.min(0.46, 0.5 - light * 0.0024)) end
+    S.rings, S.title = tonumber(rings, 16) or S.rings, tonumber(titles, 16) or S.title
+    empty_rings()
+end
+
+function take_colours()   -- when info.ps1 has finished
+    local out = SKIN:GetMeasure('InfoColour'):GetStringValue()
+    set_colours(out:match('rings=(%x+)') or '', out:match('titles=(%x+)') or '', out:match('light=(%d+)'))
+end
+
+local function watch_picture()
+    local now = SKIN:GetMeasure('Wallpaper'):GetStringValue() .. SKIN:GetMeasure('WallpaperHistory'):GetStringValue()
+    if now == picture then return end
+    picture = now
+    -- right edge, middle of the height above the taskbar, as bar.lua places it
+    local n = tonumber(SKIN:GetVariable('Monitor')) or 0
+    local function size(name)
+        return tonumber((SKIN:ReplaceVariables('#' .. name .. (n > 0 and '@' .. n or '') .. '#')))
+            or tonumber(SKIN:GetVariable(name))
+    end
+    local sw, sh = size('SCREENAREAWIDTH'), size('SCREENAREAHEIGHT')
+    local w, h = 522 * S.scale / sw, BASE_H * S.scale / sh
+    local y = (size('WORKAREAY') - size('SCREENAREAY') + size('WORKAREAHEIGHT') / 2) / sh - h / 2
+    SKIN:Bang('!SetVariable', 'Place', string.format('%.3f,%.3f,%.3f,%.3f,%.4f',
+        math.max(0, 1 - w), math.max(0, y), math.min(1, w), math.min(1, h), sw / sh))
+    SKIN:Bang('!UpdateMeasure', 'InfoColour')
+    SKIN:Bang('!CommandMeasure', 'InfoColour', 'Run')
+end
+
 function Update()
+    if SKIN:GetVariable('Theme') == 'auto' then watch_picture() end
     if read_values then V = read_values() end
     if not V then return 0 end   -- nothing is shown until the values are valid
-    n_text = 0
-    local draw = { draw_back, draw_cpu, draw_io, draw_memory, draw_filesystems, draw_network, draw_battery, draw_clock }
-    for i, name in ipairs(SECTIONS) do section(name, draw[i]) end
-    draw_system()
-    for i = n_text + 1, TEXTS do send('T' .. i, 'Hidden', '1') end
+    tell_bar()
+    if collapsed and not slide then
+        move(BASE_W * S.scale)
+        hide_all()
+    else
+        draw_all()
+    end
     return n_text
 end

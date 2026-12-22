@@ -1254,3 +1254,39 @@ State=Hide
 OutputType=UTF8
 Timeout=600000
 DynamicVariables=1
+
+; The desktop picture: these change with it (single picture and Spotlight,
+; slide show)
+[Wallpaper]
+Measure=Registry
+RegHKey=HKEY_CURRENT_USER
+RegKey=Control Panel\Desktop
+RegValue=WallPaper
+UpdateDivider=15
+
+[WallpaperHistory]
+Measure=Registry
+RegHKey=HKEY_CURRENT_USER
+RegKey=Software\Microsoft\Windows\CurrentVersion\Explorer\Wallpapers
+RegValue=BackgroundHistoryPath0
+UpdateDivider=15
+
+[InfoColour]
+Measure=Plugin
+Plugin=RunCommand
+Program=powershell.exe
+Parameter=-NoProfile -ExecutionPolicy Bypass -File "#@#info.ps1" colour #Place#
+DynamicVariables=1
+State=Hide
+OutputType=UTF8
+Timeout=60000
+FinishAction=[!CommandMeasure Script "take_colours()"]
+
+[InfoVolumes]
+Measure=Plugin
+Plugin=RunCommand
+Program=powershell.exe
+Parameter=-NoProfile -ExecutionPolicy Bypass -File "#@#info.ps1" volumes
+State=Hide
+OutputType=UTF8
+Timeout=60000

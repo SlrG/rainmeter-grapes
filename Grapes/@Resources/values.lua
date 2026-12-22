@@ -79,7 +79,10 @@ return function(SKIN)
         }
     end
 
-    local function drives()
+    -- Fixed drives first; the EFI and the recovery partition fill the places
+    -- that are left
+    local volumes_next = 0
+    local function drives(now)
         local list = {}
         for d in ('CDEFGHIJKLMNOPQRSTUVWXYZ'):gmatch('.') do
             local size = num('Size' .. d)
@@ -87,6 +90,20 @@ return function(SKIN)
                 local label = d ~= 'C' and str('Label' .. d) or ''
                 list[#list + 1] = { d .. ':' .. (label ~= '' and ' ' .. label or ''),
                     size - num('Free' .. d), size }
+            end
+        end
+        if #list < 4 then
+            if now >= volumes_next then
+                volumes_next = now + 3600
+                SKIN:Bang('!CommandMeasure', 'InfoVolumes', 'Run')
+            end
+            local info = lines('InfoVolumes')
+            for _, v in ipairs({ { 'EFI', info.system }, { 'Recovery', info.recovery, true } }) do
+                local used, size = (v[2] or ''):match('^(%d+),(%d+)')
+                -- a recovery partition is always nearly full: no warning
+                if used and #list < 4 then
+                    list[#list + 1] = { v[1], tonumber(used), tonumber(size), calm = v[3] }
+                end
             end
         end
         return list
@@ -166,7 +183,7 @@ return function(SKIN)
         end
         updates = tonumber(lines('InfoUpdates').updates) or updates
         return {
-            cpu = cpu(), io = io_top(), memory = memory(), fs = drives(), net = network(now),
+            cpu = cpu(), io = io_top(), memory = memory(), fs = drives(now), net = network(now),
             battery = battery(),
             system = { name = str('Product') .. '  ' .. arch, uptime = span(num('Uptime')), updates = updates },
         }
