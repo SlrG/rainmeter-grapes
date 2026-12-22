@@ -74,7 +74,7 @@ Found out with Rainmeter 5.0.1 on Windows 11:
 - Drives: the kind of a drive (`Type=1`) can be asked for without touching it.
   Sizes of network drives are asked in the background only, as an unreachable
   server would stop the whole skin. Windows gives the size of C: for WebDAV, so
-  none is shown; tried with a WebDAV drive at A:. Not yet tried: USB sticks
+  none is shown; tried with SecurStick (A:) too. Not yet tried: USB sticks
 - Ending Rainmeter through a scheduled task makes it crash, and it then offers a
   safe start. Tasks end by default when a laptop goes on battery: do not start it
   that way in tests

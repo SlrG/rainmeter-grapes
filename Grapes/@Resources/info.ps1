@@ -125,6 +125,8 @@ elseif ($what -eq 'volumes') {
 elseif ($what -eq 'network') {
     foreach ($d in Get-CimInstance Win32_LogicalDisk -Filter 'DriveType = 4') {
         $name = ($d.ProviderName -split '[\\/]' | Where-Object { $_ })[-1]
+        # SecurStick (encrypted USB sticks) calls its drive just X
+        if ($d.ProviderName -eq '\\127.0.0.1\DavWWWRoot\X') { $name = 'SecurStick' }
         # Windows gives the size of C: for WebDAV, better none than a wrong one
         $dav = $d.ProviderName -match 'DavWWWRoot|@SSL|^https?:|^\\\\[^\\]+@\d+'
         $size = if ($d.Size -and -not $dav) { "$($d.Size - $d.FreeSpace),$($d.Size)" } else { '?,?' }
