@@ -6,7 +6,7 @@ The grape-shaped system monitor [conky-grapes](https://github.com/SlrG/conky-gra
 
 | Look `transparent`, theme `blue` | Look `panel`, theme `silver` |
 |---|---|
-| ![transparent look](docs/images/transparent.png) | ![panel look](docs/images/panel.png) |
+| <img src="docs/images/transparent.png" alt="transparent look" width="380"> | <img src="docs/images/panel.png" alt="panel look" width="380"> |
 
 _The pictures show test values with documentation addresses._
 
