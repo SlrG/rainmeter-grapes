@@ -73,8 +73,11 @@ Found out with Rainmeter 5.0.1 on Windows 11:
   last colour of the picture is kept, or it would change just after that
 - Drives: the kind of a drive (`Type=1`) can be asked for without touching it.
   Sizes of network drives are asked in the background only, as an unreachable
-  server would stop the whole skin. Not yet tried: USB sticks, WebDAV (Windows
-  gives the size of C: for it, so none is shown)
+  server would stop the whole skin. Windows gives the size of C: for WebDAV, so
+  none is shown; tried with a WebDAV drive at A:. Not yet tried: USB sticks
+- Ending Rainmeter through a scheduled task makes it crash, and it then offers a
+  safe start. Tasks end by default when a laptop goes on battery: do not start it
+  that way in tests
 - UsageMonitor names only processes that are active in that second
 - NAT levels, DS-Lite and CGNAT: six pings with a time to live of 1 to 6
 - Core kinds: `GetSystemCpuSetInformation`. Windows may number P and E cores

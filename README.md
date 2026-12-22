@@ -15,7 +15,7 @@ The temperature is that of the thermal zone Windows reports, without a further p
 ## What it shows
 
 - CPU: load of every thread (up to 6 one ring each, more as segments, P and E cores in groups), total load, clock rate, the three busiest processes
-- Disk and memory: reads and writes with the three most active processes, RAM and swap, up to four drives
+- Disk and memory: reads and writes with the three most active processes, RAM and swap, up to four drives. USB sticks and network drives take the place of other fixed drives while they are connected
 - Network: rates and totals, local and public IPv4, IPv6, DS-Lite, CGNAT and the number of NAT levels
 - Clock, battery or mains power, Windows version, uptime and pending updates
 

@@ -112,9 +112,9 @@ return function(SKIN)
         }
     end
 
-    -- Four places: the system drive, other fixed drives, USB sticks and cards,
-    -- network drives if wanted; the EFI and the recovery partition fill the
-    -- places that are left
+    -- Four places. What is plugged in or connected is there for a reason: USB
+    -- sticks, cards and network drives push out fixed drives, but never the
+    -- system drive. EFI and recovery partition fill places that are left
     local LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     local system_drive = (os.getenv('SystemDrive') or 'C:'):sub(1, 1):upper()
     local want_network = SKIN:GetVariable('NetworkDrives') == '1'
@@ -165,8 +165,12 @@ return function(SKIN)
                 else removable[#removable + 1] = fs end
             end
         end
-        local list = {}
-        for _, group in ipairs({ fixed, removable, want_network and network_drives(letters, now) or {} }) do
+        local list, guests = {}, removable
+        for _, fs in ipairs(want_network and network_drives(letters, now) or {}) do
+            guests[#guests + 1] = fs
+        end
+        while #fixed > 1 and #fixed + #guests > 4 do table.remove(fixed) end
+        for _, group in ipairs({ fixed, guests }) do
             for _, fs in ipairs(group) do
                 if #list < 4 then list[#list + 1] = fs end
             end

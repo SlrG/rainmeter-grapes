@@ -19,9 +19,9 @@ ShadowSoft=1
 ; (dark, hue of the picture), contrast (dark, opposite hue) or tint (ring colour,
 ; translucent)
 EmptyRings=shade
-; 1 = show network drives too, if there is a place left at FILESYSTEM. They are
-; asked in the background every 5 minutes
-NetworkDrives=0
+; 1 = show network drives (also WebDAV). While they are connected they take the
+; place of fixed drives other than C:. They are asked in the background
+NetworkDrives=1
 ; Ask checkip.dyndns.org for the public address once per hour, 0 = never
 PublicIp=1
 ; Search for Windows updates every 6 hours, 0 = never
