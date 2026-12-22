@@ -50,6 +50,13 @@ Found out with Rainmeter 5.0.1 on Windows 11:
 - Scripts: UTF-8 works if the script file itself is UTF-16. Only the loader
   `main.lua` is, the rest stays UTF-8. `SKIN` exists from `Initialize` on
 - Scripts cannot measure texts, so `ttf.lua` reads the widths from the fonts
+- Nearly all values come from measures of Rainmeter. Only the totals since the
+  start, IPv6, the public address and the updates need PowerShell (`info.ps1`)
+- Load: running and waiting threads (total load and processor queue), averaged
+  over a minute like on Linux
+- A blurred shadow behind the texts took 15 % of a processor core, everything
+  else less than 2 %. A translucent box is as readable and costs nothing
+- Window positions are multiplied by the display scaling too
 - Open: `loadfile` and `io.open` fail if the path of the skin has characters
   outside ASCII (tried with "ä" and "日"), such as in a user name. To be solved
   before the package

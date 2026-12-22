@@ -11,7 +11,7 @@ local PAD_L, BASE_W = 12, 512
 local SECTIONS = { 'Back', 'Cpu', 'Io', 'Memory', 'Filesystem', 'Network', 'Battery', 'Clock' }
 local TEXTS = 160      -- String meters in Meters.inc
 
-local S, fonts, V = {}, {}, nil
+local S, fonts, V, read_values = {}, {}, nil, nil
 
 ---------------------------------------------------------- drawing layer ----
 
@@ -109,6 +109,11 @@ local function put(x, y, s, size, colour, font, a)
     send(m, 'FontColor', rgba(colour or S.text))
     send(m, 'TransformationMatrix', string.format('%.5f;%.5f;%.5f;%.5f;%.3f;%.3f',
         c, si, -si, c, sx(x) + si * up, sy(y) - c * up))
+    if S.shadow then   -- twice, one alone is too faint
+        local soft = string.format('Shadow | 0 | 0 | %.2f | %s', 1.6 * S.scale, rgba(S.shadow))
+        send(m, 'InlineSetting', soft)
+        send(m, 'InlineSetting2', soft)
+    end
     send(m, 'Hidden', '0')
 end
 
@@ -283,9 +288,11 @@ end
 
 -------------------------------------------------------------- sections ----
 
--- A plain background, if one is set
+-- A box behind everything, if one is set
 local function draw_back()
-    if S.back then box(-PAD_L, 0, BASE_W, 598, S.back) end
+    if not S.back then return end
+    add(string.format('Rectangle 0,0,%.3f,%.3f,%.3f | StrokeWidth 0 | Fill Color %s',
+        BASE_W * S.scale, 598 * S.scale, 14 * S.scale, rgba(S.back, S.back_alpha)))
 end
 
 local function cpu_radius(k, count)
@@ -322,7 +329,7 @@ local function draw_cpu()
     local n, x2 = #c.threads, cx - 13
     ring(cx, cy, 96, 3, 0, 240, (c.temp or 0) / 110,
         c.temp and level_colour(c.temp, 70, 85) or S.rings, 0.5)
-    text(x2 - 48, mid(cy - 96), string.format('%.2f GHz', c.freq), 10, S.text, 'r')
+    text(x2 - 48, mid(cy - 96), c.freq and string.format('%.2f GHz', c.freq) or '– GHz', 10, S.text, 'r')
     text(x2, mid(cy - 96), (c.temp or '–') .. ' °C', 10, S.text, 'r')
     local xdot = x2 - width('.00 %')
     if n <= 6 then
@@ -360,7 +367,9 @@ local function draw_io()
         local p = V.io[k]
         ring(cx, cy, g[1], g[2], 180, 420, p.rate / V.io.scale, S.rings, 0.8 - (k - 1) * 0.2)
         if p.peak >= 1 then peak(cx, cy, g[1], g[2], p.peak / V.io.scale, p.peak, g[3]) end
-        row_dot(cx + 8, x2, mid(cy + g[1]), p.name, human_bytes(p.rate * 1024), 50, xdot)
+        if p.name ~= '' then
+            row_dot(cx + 8, x2, mid(cy + g[1]), p.name, human_bytes(p.rate * 1024), 50, xdot)
+        end
     end
     title_at_end(cx, cy, 55, 12, 420, 'IO TOP', 5)
     for _, d in ipairs({ { 'disk writes', V.io.write, -4 }, { 'disk reads', V.io.read, 8 } }) do
@@ -468,7 +477,7 @@ local function draw_network()
         local y = mid(cy + d[2])
         text(x1, y, d[1])
         text_dot(xdot, y, n.iface and human_bytes(d[3] * 1024) or '–')
-        if n.iface then
+        if n.iface and d[4] then
             local xs = amounts(x2, y, { human_bytes(d[4]) }, 1) - width(' ')
             text(xs, mid(cy + d[2], 12), '∑', 12, S.text, 'r')
         end
@@ -546,14 +555,22 @@ function Initialize()
     local function colour(name) return tonumber(SKIN:GetVariable(name, ''), 16) end
     S = {
         scale = tonumber(SKIN:GetVariable('Scale')) or 1.3,
-        back = colour('Background'), rings = colour('Rings'), title = colour('Titles'), text = colour('Text'),
+        back = colour('Background'), shadow = colour('Shadow'),
+        back_alpha = tonumber(SKIN:GetVariable('BackgroundAlpha')) or 1,
+        rings = colour('Rings'), title = colour('Titles'), text = colour('Text'),
         ring_bg = colour('RingBg'), ring_bg_alpha = tonumber(SKIN:GetVariable('RingBgAlpha')),
         warn = 0xff7200, crit = 0xff000d,
     }
-    V = dofile(res .. 'test.lua')   -- until there are real values
+    if SKIN:GetVariable('Test') == '1' then
+        V = dofile(res .. 'test.lua')
+    else
+        read_values = dofile(res .. 'values.lua')(SKIN)
+    end
 end
 
 function Update()
+    if read_values then V = read_values() end
+    if not V then return 0 end   -- nothing is shown until the values are valid
     n_text = 0
     local draw = { draw_back, draw_cpu, draw_io, draw_memory, draw_filesystems, draw_network, draw_battery, draw_clock }
     for i, name in ipairs(SECTIONS) do section(name, draw[i]) end

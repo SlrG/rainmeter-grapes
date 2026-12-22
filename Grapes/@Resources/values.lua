@@ -1,0 +1,174 @@
+-- The values of this machine, from the measures in Measures.inc, in the form
+-- of test.lua. Returns a function that gives them, nil while not yet valid
+
+return function(SKIN)
+    local measures = {}
+    local function get(name)
+        local m = measures[name] or SKIN:GetMeasure(name)
+        measures[name] = m
+        return m
+    end
+    local function num(name) return get(name):GetValue() or 0 end
+    local function str(name) return get(name):GetStringValue() or '' end
+
+    local threads = math.min(128, tonumber(os.getenv('NUMBER_OF_PROCESSORS')) or 1)
+    for k = 1, threads do SKIN:Bang('!EnableMeasure', 'Cpu' .. k) end
+    local arch = ({ AMD64 = 'x64', ARM64 = 'ARM64' })[os.getenv('PROCESSOR_ARCHITECTURE') or ''] or ''
+    local want_updates = SKIN:GetVariable('Updates') == '1'
+    local updates, load = 0, nil
+
+    -- The highest value of the last while, sinking with a half-life
+    local kept = {}
+    local function highest(key, value, half_life, least)
+        kept[key] = math.max(value, (kept[key] or 0) * 0.5 ^ (1 / half_life))
+        return math.max(kept[key], least or 0)
+    end
+
+    local function top(kind, value)
+        local list = {}
+        for i = 1, 3 do
+            local name = str('Top' .. kind .. i)
+            if name ~= '' then list[#list + 1] = { name, value(num('Top' .. kind .. i)) } end
+        end
+        return list
+    end
+
+    -- Answers of info.ps1: started here, read when they are there
+    local function lines(name)
+        local t = {}
+        for k, v in str(name):gmatch('([%w_]+)=([^\r\n]*)') do t[k] = v end
+        return t
+    end
+
+    local function cpu()
+        local c = { total = num('Cpu'), threads = {}, groups = { threads } }
+        for k = 1, threads do c.threads[k] = num('Cpu' .. k) end
+        -- Linux counts running and waiting threads, averaged over a minute
+        local now = c.total / 100 * threads + num('Queue')
+        load = load and load + (now - load) * (1 - math.exp(-1 / 60)) or now
+        c.load = load
+        local base, perf = num('BaseMhz') / 1000, num('Performance')
+        -- virtual machines give absurd values
+        if base > 0 then c.freq = perf > 0 and perf < 300 and base * perf / 100 or base end
+        local kelvin = num('ThermalZone')
+        if kelvin > 283 and kelvin < 393 then c.temp = math.floor(kelvin - 273.15 + 0.5) end
+        c.top = top('CPU', function(v) return v end)
+        return c
+    end
+
+    local function io_top()
+        local io = { read = num('DiskRead') / 1024, write = num('DiskWrite') / 1024 }
+        -- the counters of the processes include network and pipes: no process
+        -- does more than the disks together
+        local list = top('IO', function(v) return math.min(v / 1024, io.read + io.write) end)
+        for i = 1, 3 do
+            local p = list[i] or { '', 0 }
+            io[i] = { name = p[1], rate = p[2], peak = highest('io' .. i, p[2], 20) }
+        end
+        io.scale = highest('io', io[1].rate, 900, 1024)
+        return io
+    end
+
+    local function memory()
+        local total = num('RamTotal')
+        local page = math.max(0, num('CommitTotal') - total)
+        return {
+            ram = { num('Ram'), total },
+            swap = { page * num('PageUsage') / 100, page },
+            top = top('RAM', function(v) return total > 0 and v / total * 100 or 0 end),
+        }
+    end
+
+    local function drives()
+        local list = {}
+        for d in ('CDEFGHIJKLMNOPQRSTUVWXYZ'):gmatch('.') do
+            local size = num('Size' .. d)
+            if size > 0 and #list < 4 then
+                local label = d ~= 'C' and str('Label' .. d) or ''
+                list[#list + 1] = { d .. ':' .. (label ~= '' and ' ' .. label or ''),
+                    size - num('Free' .. d), size }
+            end
+        end
+        return list
+    end
+
+    local net_key, net_next, totals, wifi_on = nil, 0, nil, nil
+    local function network(now)
+        local iface, ip, kind = str('Adapter'), str('Ip'), num('AdapterType')
+        if num('AdapterState') ~= 1 or iface == '' then
+            net_key = nil
+            return { down = 0, up = 0, max_down = 1, max_up = 1 }
+        end
+        if not ip:match('^%d+%.%d+%.%d+%.%d+$') then ip = nil end
+        local n = { iface = iface, ip = ip, down = num('NetDown') / 1024, up = num('NetUp') / 1024 }
+        -- interface types: 71 WiFi, 243/244 mobile, 23/53/131 PPP and tunnels
+        n.kind = kind == 71 and 'WiFi' or (kind == 243 or kind == 244) and 'Mobile'
+            or (kind == 23 or kind == 53 or kind == 131) and 'VPN' or 'Ethernet'
+        if wifi_on ~= (kind == 71) then
+            wifi_on = kind == 71
+            SKIN:Bang(wifi_on and '!EnableMeasure' or '!DisableMeasure', 'Ssid')
+        end
+        if wifi_on then
+            local s = str('Ssid')
+            n.essid = s ~= '' and s ~= '0' and s or nil
+        end
+        -- another network: ask at once, what was known is no longer true
+        local key = iface .. ' ' .. (ip or '')
+        if key ~= net_key then
+            net_key, net_next, totals, kept.down, kept.up = key, 0, nil, nil, nil
+        end
+        if now >= net_next then
+            net_next = now + 3600
+            SKIN:Bang('!CommandMeasure', 'InfoNet', 'Run')
+            totals = nil
+        end
+        local info = net_next - now < 3598 and lines('InfoNet') or {}
+        if info.adapter == iface then
+            n.ip6, n.public = info.ip6, ip and info.public
+            if not totals and info.total_down then
+                totals = { tonumber(info.total_down) or 0, tonumber(info.total_up) or 0 }
+            elseif totals then
+                totals = { totals[1] + n.down * 1024, totals[2] + n.up * 1024 }
+            end
+        end
+        n.total_down, n.total_up = totals and totals[1], totals and totals[2]
+        n.max_down, n.max_up = highest('down', n.down, 900, 128), highest('up', n.up, 900, 128)
+        n.peak_down, n.peak_up = highest('peak_down', n.down, 20), highest('peak_up', n.up, 20)
+        return n
+    end
+
+    local function span(sec)
+        local d, h, m = math.floor(sec / 86400), math.floor(sec / 3600) % 24, math.floor(sec / 60) % 60
+        return (d > 0 and d .. 'd ' or '') .. h .. 'h ' .. m .. 'm'
+    end
+
+    local function battery()
+        local state = num('PowerStatus')   -- 0: no battery, 1: charging
+        if state == 0 then return nil end
+        local pct, left = num('PowerPercent'), num('PowerLifetime')
+        local on_mains = num('PowerACLine') == 1
+        return {
+            percent = { pct },
+            status = state == 1 and 'charging' or on_mains and 'full' or 'discharging',
+            time = not on_mains and left > 0 and left < 360000 and span(left) or '',
+        }
+    end
+
+    local count, updates_next = 0, 0
+    return function()
+        count = count + 1
+        -- rates and loads are differences, the first ones are not valid
+        if count < 3 then return nil end
+        local now = os.time()
+        if want_updates and count > 30 and now >= updates_next then
+            updates_next = now + 6 * 3600
+            SKIN:Bang('!CommandMeasure', 'InfoUpdates', 'Run')
+        end
+        updates = tonumber(lines('InfoUpdates').updates) or updates
+        return {
+            cpu = cpu(), io = io_top(), memory = memory(), fs = drives(), net = network(now),
+            battery = battery(),
+            system = { name = str('Product') .. '  ' .. arch, uptime = span(num('Uptime')), updates = updates },
+        }
+    end
+end

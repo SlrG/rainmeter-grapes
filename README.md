@@ -2,7 +2,7 @@
 
 The grape-shaped system monitor [conky-grapes](https://github.com/SlrG/conky-grapes) as a skin for [Rainmeter](https://www.rainmeter.net/) on Windows.
 
-**Status: in development. The skin in `Grapes/` shows fixed test values only.** See [docs/PLAN.md](docs/PLAN.md) for the steps and [docs/DESIGN.md](docs/DESIGN.md) for the design.
+**Status: in development. The skin in `Grapes/` shows real values. It has been tried in a virtual machine only, without battery, WiFi and temperature.** See [docs/PLAN.md](docs/PLAN.md) for the steps and [docs/DESIGN.md](docs/DESIGN.md) for the design.
 
 The design is based on conky-grapes by popindavibe. License: [GPLv3](LICENSE).
 
