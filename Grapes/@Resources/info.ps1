@@ -2,6 +2,7 @@
 #   net <adapter> <1 = ask for the public address>
 #                   name of the network, bytes since the start of the adapter, IPv6 and public address
 #   cores           efficiency class of every thread, the highest is the fastest
+#   startup <on|off>  start Rainmeter with Windows, for this user
 #   colour <x,y,width,height,ratio> [file]
 #                   ring and title colour that suit the desktop picture behind
 #                   the widget, and its brightness. Place and size as parts of
@@ -148,4 +149,19 @@ elseif ($what -eq 'cores') {
         }
         'classes=' + (($threads | Sort-Object n | ForEach-Object { $_.class }) -join ',')
     }
+}
+elseif ($what -eq 'startup') {
+    # the same name as the shortcut of Rainmeter itself, so there is only one
+    $link = Join-Path ([Environment]::GetFolderPath('Startup')) 'Rainmeter.lnk'
+    if ($adapter -eq 'on') {
+        $exe = (Get-Process Rainmeter | Select-Object -First 1).Path
+        if (-not $exe) { return }
+        $s = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+        $s.TargetPath = $exe
+        $s.WorkingDirectory = Split-Path $exe
+        $s.Save()
+        # the task manager may have switched it off
+        Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder' -Name 'Rainmeter.lnk' -ErrorAction SilentlyContinue
+    }
+    elseif ($adapter -eq 'off' -and (Test-Path -LiteralPath $link)) { Remove-Item -LiteralPath $link }
 }

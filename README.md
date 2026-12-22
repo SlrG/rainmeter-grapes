@@ -31,7 +31,7 @@ An update keeps your settings.
 ## Use
 
 - A click on the bar at the right edge of the screen (only an arrow in the transparent look) hides and shows the widget. Clicks on the widget itself go through to the desktop
-- A right click on the bar changes the look and moves the widget to the next monitor
+- A right click on the bar changes the look, moves the widget to the next monitor and lets Rainmeter start with Windows, or not
 - Size, theme and everything else is in `Settings.inc` in `Documents\Rainmeter\Skins\Grapes\@Resources`. Refresh the skin after a change. The theme `auto` takes its colour from the desktop picture
 
 ## What it asks on the internet
