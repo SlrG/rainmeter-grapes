@@ -17,7 +17,7 @@ they have been tried on Windows. Sizes, colours and decisions about the look are
 
 ## Different on Windows
 
-- CPU temperature: usually needs a helper such as HWiNFO in the background
+- CPU temperature: from the thermal zone of Windows, if there is one
 - Load average: does not exist; processor queue length instead, or no ring
 - P and E cores, NAT levels, DS-Lite / CGNAT, pending updates: own scripts
 - Peak values along the ring: every character placed and rotated on its own
@@ -78,10 +78,15 @@ Found out with Rainmeter 5.0.1 on Windows 11:
 - UsageMonitor names only processes that are active in that second
 - NAT levels, DS-Lite and CGNAT: six pings with a time to live of 1 to 6
 - Core kinds: `GetSystemCpuSetInformation`. Windows may number P and E cores
-  alternately, so the threads are sorted by kind. Tried with made-up kinds only
+  alternately, so the threads are sorted by kind. Right on an i7-1270P (8P+8E)
 - Package: `tools/package.py` makes the `.rmskin` without Windows. The installer
   keeps the settings of the user (`VariableFiles`). Started by hand it needs the
   path in quotation marks, else it calls the package invalid
+- Temperature: the counter `Thermal Zone Information` works without a helper and
+  without administrator rights. On a ThinkPad it rose from 55 to 71 °C with
+  12 s of load, about 10 s late. The virtual machine has no such zone
+- WiFi name: from the network profile. The SSID (WiFiStatus) makes Windows ask
+  for access to the location
 - EFI and recovery partition can be read without administrator rights
 - Window positions are multiplied by the display scaling too
 

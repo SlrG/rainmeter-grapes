@@ -1574,13 +1574,6 @@ Plugin=SysInfo
 SysInfoType=ADAPTER_STATE
 SysInfoData=Best
 
-[Ssid]
-Measure=Plugin
-Plugin=WiFiStatus
-WiFiInfoType=SSID
-Disabled=1
-UpdateDivider=5
-
 [Product]
 Measure=Plugin
 Plugin=SysInfo

@@ -8,7 +8,9 @@ The grape-shaped system monitor [conky-grapes](https://github.com/SlrG/conky-gra
 
 _The pictures show test values with documentation addresses._
 
-**Status: early version.** It has been tried in one virtual machine with Windows 11 and Rainmeter 5.0.1 only. The CPU temperature is not read yet and shows as "–". Not tried on real hardware so far: battery, WiFi, P and E cores, several monitors, USB sticks.
+**Status: early version.** It has been tried in a virtual machine and on one laptop (Intel Core i7-1270P, WiFi, battery) with Windows 11 and Rainmeter 5.0.1. Not tried so far: several monitors, USB sticks.
+
+The temperature is that of the thermal zone Windows reports, without a further program. It follows the processor some seconds late. Computers without such a zone show "–".
 
 ## What it shows
 

@@ -197,7 +197,7 @@ return function(SKIN)
         return list
     end
 
-    local net_key, net_next, totals, wifi_on = nil, 0, nil, nil
+    local net_key, net_next, totals = nil, 0, nil
     local function network(now)
         local iface, ip, kind = str('Adapter'), str('Ip'), num('AdapterType')
         if num('AdapterState') ~= 1 or iface == '' then
@@ -209,14 +209,6 @@ return function(SKIN)
         -- interface types: 71 WiFi, 243/244 mobile, 23/53/131 PPP and tunnels
         n.kind = kind == 71 and 'WiFi' or (kind == 243 or kind == 244) and 'Mobile'
             or (kind == 23 or kind == 53 or kind == 131) and 'VPN' or 'Ethernet'
-        if wifi_on ~= (kind == 71) then
-            wifi_on = kind == 71
-            SKIN:Bang(wifi_on and '!EnableMeasure' or '!DisableMeasure', 'Ssid')
-        end
-        if wifi_on then
-            local s = str('Ssid')
-            n.essid = s ~= '' and s ~= '0' and s or nil
-        end
         -- another network: ask at once, what was known is no longer true
         local key = iface .. ' ' .. (ip or '')
         if key ~= net_key then
@@ -229,7 +221,9 @@ return function(SKIN)
         end
         local info = net_next - now < 3598 and lines('InfoNet') or {}
         if info.adapter == iface then
-            n.name = info.name
+            -- the name of the profile is that of the WiFi network; asking for the
+            -- SSID itself needs access to the location since Windows 11 24H2
+            if n.kind == 'WiFi' then n.essid = info.name else n.name = info.name end
             n.ip6, n.public = info.ip6, ip and info.public
             n.nat, n.levels = ip and info.nat, tonumber(info.levels)
             if not totals and info.total_down then
